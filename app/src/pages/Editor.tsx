@@ -105,7 +105,7 @@ export function Editor() {
         <div className="sec-h"><h2 style={{ fontSize: 17 }}>{t.editor.skin}</h2><span className="fn">{t.editor.chosen}: {t.editor.skins[skin]}</span></div>
         <div className="skins">
           {SKIN_ORDER.map((s) => (
-            <button key={s} aria-label={t.editor.skins[s]} aria-pressed={s === skin} onClick={() => setSkin(s)}
+            <button key={s} data-tip={t.editor.skins[s]} aria-label={t.editor.skins[s]} aria-pressed={s === skin} onClick={() => setSkin(s)}
               style={{ background: SKIN_BG[s], backgroundSize: SKIN_SIZE[s] && '10px 10px', boxShadow: s === skin ? '0 0 0 2px var(--bg), 0 0 0 4px var(--primary)' : 'none' }} />
           ))}
         </div>

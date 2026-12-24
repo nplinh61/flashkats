@@ -21,7 +21,7 @@ function Result({ summary, onAgain }: { summary: Summary; onAgain: () => void })
   const pct = summary.total === 0 ? 0 : Math.round((summary.ok / summary.total) * 100)
   return (
     <div className="page solo">
-      <div className="top"><Link to="/" className="ibtn" aria-label={t.common.close}><Icon name="close" /></Link></div>
+      <div className="top"><Link to="/" className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close}><Icon name="close" /></Link></div>
       <div className="stage"><div className="glow" /><Cami pose="cheer" alt="Cami" /></div>
       <div style={{ textAlign: 'center' }}>
         <h1 className="t2" style={{ fontSize: 28 }}>{t.study.resultTitle}</h1>
@@ -103,7 +103,7 @@ export function Study() {
   if (queue.length === 0) {
     return (
       <div className="page solo">
-        <div className="top"><Link to="/" className="ibtn" aria-label={t.common.close}><Icon name="close" /></Link></div>
+        <div className="top"><Link to="/" className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close}><Icon name="close" /></Link></div>
         <div className="empty"><Cami pose="sleep" /><p className="sub">{t.study.empty}</p></div>
       </div>
     )
@@ -114,7 +114,7 @@ export function Study() {
   return (
     <div className="page solo study-view">
       <div className="top">
-        <button className="ibtn" aria-label={t.common.close} onClick={() => navigate(-1)}><Icon name="close" /></button>
+        <button className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close} onClick={() => navigate(-1)}><Icon name="close" /></button>
         <div className="bar grow"><i style={{ width: `${progress}%` }} /></div>
         <span className="fn num">{Math.min(index + 1, queue.length)}/{queue.length}</span>
       </div>

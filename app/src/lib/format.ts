@@ -3,6 +3,8 @@ import type { Lang } from '../i18n'
 
 const LOCALES: Record<Lang, string> = { vi: 'vi-VN', en: 'en-GB', de: 'de-DE' }
 
+export const localeOf = (lang: Lang): string => LOCALES[lang]
+
 export function longDate(ms: number, lang: Lang): string {
   return new Date(ms).toLocaleDateString(LOCALES[lang], { weekday: 'long', day: 'numeric', month: 'long' })
 }

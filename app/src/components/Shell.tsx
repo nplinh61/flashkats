@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 import { useT } from '../lib/useT'
 import { useOverview } from '../db/queries'
 import { endOfDay } from '../lib/time'
@@ -24,10 +24,10 @@ function Sidebar() {
   const end = endOfDay(Date.now())
   return (
     <aside className="sidebar">
-      <div className="logo"><span><Cami pose="main" /></span>{t.appName}</div>
+      <Link to="/" className="logo tip-l" data-tip={t.tip.goHome}><span><Cami pose="main" /></span>{t.appName}</Link>
       <nav className="nav" aria-label="Main">
         {TABS.map((tab) => (
-          <NavLink key={tab.to} to={tab.to} end={tab.to === '/'}>
+          <NavLink key={tab.to} to={tab.to} end={tab.to === '/'} className="tip-l" data-tip={t.tip[tab.key]}>
             <Icon name={tab.icon} small />{t.tab[tab.key]}
           </NavLink>
         ))}

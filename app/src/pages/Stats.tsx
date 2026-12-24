@@ -5,6 +5,7 @@ import { bestStreak, reviewsPerDay } from '../db/stats'
 import type { ReviewLog } from '../db/types'
 import { DAY_MS } from '../srs/sm2'
 import { dayKey, startOfDay } from '../lib/time'
+import { localeOf } from '../lib/format'
 import { useT } from '../lib/useT'
 
 type Range = 'week' | 'month' | 'year'
@@ -68,14 +69,33 @@ function Bars({ buckets }: { buckets: Bucket[] }) {
 const shade = (n: number) => (n < 0 ? 'transparent' : n === 0 ? 'var(--h0)' : n < 12 ? 'var(--h1)' : n < 24 ? 'var(--h2)' : 'var(--h3)')
 
 function Heatmap({ perDay, now }: { perDay: Map<number, number>; now: number }) {
+  const { t, f, lang } = useT()
+  const locale = localeOf(lang)
+  const today = startOfDay(now)
   const start = mondayOf(now) - (HEAT_WEEKS - 1) * 7 * DAY_MS
-  const cells = Array.from({ length: HEAT_WEEKS * 7 }, (_, i) => {
-    const day = start + i * DAY_MS
-    return { day, n: day > startOfDay(now) ? -1 : perDay.get(dayKey(day)) ?? 0 }
-  })
+  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(start + i * DAY_MS).toLocaleDateString(locale, { weekday: 'short' }))
+
   return (
-    <div className="heat">
-      {cells.map((c) => <i key={c.day} style={{ background: shade(c.n) }} title={c.n >= 0 ? `${new Date(c.day).toLocaleDateString()}: ${c.n}` : undefined} />)}
+    <div className="heat" role="table">
+      <span />
+      {weekdays.map((w, i) => <span key={i} className="fn hd">{w}</span>)}
+      {Array.from({ length: HEAT_WEEKS }, (_, w) => {
+        const weekStart = start + w * 7 * DAY_MS
+        return [
+          <span key={'w' + w} className="fn wk">{new Date(weekStart).toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>,
+          ...Array.from({ length: 7 }, (_, i) => {
+            const day = weekStart + i * DAY_MS
+            const n = day > today ? -1 : perDay.get(dayKey(day)) ?? 0
+            const label = new Date(day).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })
+            return (
+              <i key={day} className={day === today ? 'today' : ''} style={{ background: shade(n) }}
+                title={n >= 0 ? `${label}: ${f(t.stats.tipCards, { n })}` : label}>
+                {new Date(day).getDate()}
+              </i>
+            )
+          }),
+        ]
+      })}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import type { Dict } from './vi'
 export const de: Dict = {
   appName: 'Flashkats',
   tab: { home: 'Heute', library: 'Bibliothek', stats: 'Statistik', settings: 'Einstellungen' },
+  tip: { home: 'Heutige Karten lernen', library: 'Decks verwalten', stats: 'Fortschritt ansehen', settings: 'Design, Sync, Backup', goHome: 'Zur Startseite' },
   common: {
     cancel: 'Abbrechen', save: 'Speichern', delete: 'Löschen', back: 'Zurück', cards: 'Karten', all: 'Alle',
     search: 'Suchen', close: 'Schließen', create: 'Erstellen', edit: 'Bearbeiten', confirmDelete: 'Das lässt sich nicht rückgängig machen. Fortfahren?',

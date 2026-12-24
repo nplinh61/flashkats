@@ -50,7 +50,7 @@ export function Library() {
     <div className="page">
       <header className="top">
         <h1 className="lt">{t.library.title}</h1>
-        <button className="btn btn-p" style={{ width: 44, height: 44, padding: 0, borderRadius: 14 }} aria-label={t.library.newDeck} onClick={() => setParams({ new: '1' })}>
+        <button className="btn btn-p" style={{ width: 44, height: 44, padding: 0, borderRadius: 14 }} data-tip={t.library.newDeck} aria-label={t.library.newDeck} onClick={() => setParams({ new: '1' })}>
           <Icon name="plus" />
         </button>
       </header>

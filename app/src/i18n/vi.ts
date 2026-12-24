@@ -1,6 +1,7 @@
 export const vi = {
   appName: 'Flashkats',
   tab: { home: 'Hôm nay', library: 'Thư viện', stats: 'Thống kê', settings: 'Cài đặt' },
+  tip: { home: 'Ôn thẻ hôm nay', library: 'Quản lý các bộ thẻ', stats: 'Xem tiến độ học', settings: 'Giao diện, đồng bộ, sao lưu', goHome: 'Về trang chủ' },
   common: {
     cancel: 'Hủy', save: 'Lưu', delete: 'Xóa', back: 'Quay lại', cards: 'thẻ', all: 'Tất cả',
     search: 'Tìm kiếm', close: 'Đóng', create: 'Tạo', edit: 'Sửa', confirmDelete: 'Xóa không thể hoàn tác. Tiếp tục?',

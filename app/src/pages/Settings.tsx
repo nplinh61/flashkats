@@ -74,7 +74,7 @@ export function Settings() {
           <div className="row" style={{ minHeight: 52 }}><span className="grow ttl" style={{ fontWeight: 600 }}>{t.settings.color}</span><span className="val">{t.settings.themes[s.theme as keyof typeof t.settings.themes]}</span></div>
           <div className="themes" role="radiogroup" aria-label={t.settings.color}>
             {THEMES.map((th) => (
-              <button key={th.id} role="radio" aria-checked={th.id === s.theme} aria-label={t.settings.themes[th.id as keyof typeof t.settings.themes]}
+              <button key={th.id} role="radio" data-tip={t.settings.themes[th.id as keyof typeof t.settings.themes]} aria-checked={th.id === s.theme} aria-label={t.settings.themes[th.id as keyof typeof t.settings.themes]}
                 onClick={() => updateSettings({ theme: th.id })}
                 style={{ background: th.color, boxShadow: th.id === s.theme ? `0 0 0 3px var(--surface), 0 0 0 5px ${th.color}` : 'none' }} />
             ))}
