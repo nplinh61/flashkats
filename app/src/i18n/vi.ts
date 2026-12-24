@@ -33,7 +33,8 @@ export const vi = {
     modeQuiz: 'Trắc nghiệm', modeType: 'Gõ đáp án', modeMatch: 'Ghép cặp', modeExam: 'Thi thử',
     modeTypeHint: 'Chấp nhận ue, oe, ae, ss', cardsTitle: 'Thẻ', addCard: 'Thêm thẻ', importCsv: 'Nhập CSV',
     imported: 'Đã nhập {n} thẻ', status: { new: 'Mới', learning: 'Đang học', known: 'Đã thuộc' },
-    emptyCards: 'Bộ thẻ còn trống. Thêm thẻ đầu tiên nhé.', rename: 'Đổi tên', pin: 'Ghim', unpin: 'Bỏ ghim',
+    emptyCards: 'Bộ thẻ còn trống. Thêm thẻ đầu tiên nhé.', pin: 'Ghim', unpin: 'Bỏ ghim',
+    editDeck: 'Sửa bộ thẻ',
     deleteDeck: 'Xóa bộ thẻ', searchCards: 'Tìm trong bộ thẻ',
   },
   editor: {

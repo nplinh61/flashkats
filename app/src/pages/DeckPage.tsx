@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { DeckSheet } from '../components/DeckSheet'
 import { Icon } from '../components/Icon'
 import { deleteDeck, updateDeck } from '../db/decks'
 import { importCsv } from '../db/cards'
@@ -22,6 +23,7 @@ export function DeckPage() {
   const fileRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
   const [note, setNote] = useState('')
+  const [editing, setEditing] = useState(false)
   if (!data) return null
 
   const deck = data.decks.find((d) => d.id === id)
@@ -50,19 +52,14 @@ export function DeckPage() {
     navigate('/library')
   }
 
-  async function onRename() {
-    const name = prompt(t.library.deckName, deck!.name)
-    if (name?.trim()) await updateDeck(id, { name: name.trim() })
-  }
-
   return (
     <div className="page">
       <div className="top">
-        <Link to="/library" className="ibtn" aria-label={t.common.back}><Icon name="back" /></Link>
+        <Link to="/library" className="ibtn tip-l" data-tip={t.common.back} aria-label={t.common.back}><Icon name="back" /></Link>
         <div style={{ display: 'flex', gap: 8 }}>
-          <button className="ibtn" aria-label={deck.pinned ? t.deck.unpin : t.deck.pin} onClick={() => updateDeck(id, { pinned: !deck.pinned })}><Icon name="pin" /></button>
-          <button className="ibtn" aria-label={t.deck.rename} onClick={onRename}><Icon name="edit" /></button>
-          <button className="ibtn" aria-label={t.deck.deleteDeck} onClick={onDelete}><Icon name="trash" /></button>
+          <button className="ibtn" data-tip={deck.pinned ? t.deck.unpin : t.deck.pin} aria-label={deck.pinned ? t.deck.unpin : t.deck.pin} onClick={() => updateDeck(id, { pinned: !deck.pinned })}><Icon name="pin" /></button>
+          <button className="ibtn" data-tip={t.deck.editDeck} aria-label={t.deck.editDeck} onClick={() => setEditing(true)}><Icon name="edit" /></button>
+          <button className="ibtn" data-tip={t.deck.deleteDeck} aria-label={t.deck.deleteDeck} onClick={onDelete}><Icon name="trash" /></button>
         </div>
       </div>
 
@@ -89,6 +86,11 @@ export function DeckPage() {
         {due > 0 ? f(t.deck.studyDue, { n: due }) : t.deck.studyNone}
       </Link>
 
+      <div style={{ display: 'flex', gap: 8 }}>
+        <Link to={`/editor?deck=${id}`} className="btn btn-s" style={{ flex: 1 }}><Icon name="plus" small />{t.deck.addCard}</Link>
+        <button className="btn btn-s" style={{ flex: 1 }} onClick={() => fileRef.current?.click()}>{t.deck.importCsv}</button>
+      </div>
+
       <section className="sec">
         <div className="sec-h"><h2>{t.deck.otherModes}</h2></div>
         <div className="list">
@@ -107,10 +109,7 @@ export function DeckPage() {
       <section className="sec">
         <div className="sec-h">
           <h2>{t.deck.cardsTitle}</h2>
-          <span style={{ display: 'flex', gap: 16 }}>
-            <button className="link" style={{ background: 'none', border: 0 }} onClick={() => fileRef.current?.click()}>{t.deck.importCsv}</button>
-            <Link to={`/editor?deck=${id}`} className="link">{t.deck.addCard}</Link>
-          </span>
+          <span className="fn">{cards.length}</span>
         </div>
         <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,text/csv" hidden onChange={(e) => { onImport(e.target.files?.[0]); e.target.value = '' }} />
         {cards.length > 6 && (
@@ -130,6 +129,7 @@ export function DeckPage() {
           </div>
         )}
       </section>
+      {editing && <DeckSheet data={data} deck={deck} onClose={() => setEditing(false)} />}
       {note && <div className="toast" role="status">{note}</div>}
     </div>
   )

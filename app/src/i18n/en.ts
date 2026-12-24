@@ -35,7 +35,8 @@ export const en: Dict = {
     modeQuiz: 'Multiple choice', modeType: 'Type the answer', modeMatch: 'Matching', modeExam: 'Mock exam',
     modeTypeHint: 'Accepts ue, oe, ae, ss', cardsTitle: 'Cards', addCard: 'Add card', importCsv: 'Import CSV',
     imported: 'Imported {n} cards', status: { new: 'New', learning: 'Learning', known: 'Known' },
-    emptyCards: 'This deck is empty. Add your first card.', rename: 'Rename', pin: 'Pin', unpin: 'Unpin',
+    emptyCards: 'This deck is empty. Add your first card.', pin: 'Pin', unpin: 'Unpin',
+    editDeck: 'Edit deck',
     deleteDeck: 'Delete deck', searchCards: 'Search this deck',
   },
   editor: {

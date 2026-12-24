@@ -35,7 +35,8 @@ export const de: Dict = {
     modeQuiz: 'Multiple Choice', modeType: 'Antwort tippen', modeMatch: 'Zuordnen', modeExam: 'Probeprüfung',
     modeTypeHint: 'Akzeptiert ue, oe, ae, ss', cardsTitle: 'Karten', addCard: 'Karte hinzufügen', importCsv: 'CSV importieren',
     imported: '{n} Karten importiert', status: { new: 'Neu', learning: 'Lernt', known: 'Gelernt' },
-    emptyCards: 'Dieses Deck ist leer. Füge die erste Karte hinzu.', rename: 'Umbenennen', pin: 'Anheften', unpin: 'Lösen',
+    emptyCards: 'Dieses Deck ist leer. Füge die erste Karte hinzu.', pin: 'Anheften', unpin: 'Lösen',
+    editDeck: 'Deck bearbeiten',
     deleteDeck: 'Deck löschen', searchCards: 'Im Deck suchen',
   },
   editor: {
