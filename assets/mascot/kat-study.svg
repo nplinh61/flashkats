@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Flashkats orange cat: study">
+  <title>Flashkats: Ôm sách</title>
+  <path d="M146 182 C186 180 194 140 174 120 C165 111 153 118 160 127 C171 141 166 162 142 165 Z" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M170 128 L179 124 M174 148 L184 148" stroke="#E07F3C" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="160" rx="54" ry="44" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="100" cy="168" rx="30" ry="28" fill="#FFF1DF"/>
+  <ellipse cx="78" cy="201" rx="16" ry="10" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="122" cy="201" rx="16" ry="10" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 197 V203 M82 197 V203 M118 197 V203 M126 197 V203" stroke="#7A4A2E" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M50 76 Q44 30 62 25 Q75 25 94 48 Z" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M150 76 Q156 30 138 25 Q125 25 106 48 Z" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 63 Q56 39 64 36 Q72 37 83 50 Z" fill="#F6B3B0"/>
+  <path d="M142 63 Q144 39 136 36 Q128 37 117 50 Z" fill="#F6B3B0"/>
+  <ellipse cx="100" cy="92" rx="62" ry="50" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 45 V58 M86 48 L89 60 M114 48 L111 60" stroke="#E07F3C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 88 H50 M41 99 H50 M160 88 H150 M159 99 H150" stroke="#E07F3C" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="100" cy="111" rx="23" ry="16" fill="#FFF1DF"/>
+  <ellipse cx="65" cy="110" rx="10" ry="6" fill="#F79A9A" opacity="0.7"/>
+  <ellipse cx="135" cy="110" rx="10" ry="6" fill="#F79A9A" opacity="0.7"/>
+  <path d="M95 103 H105 L100 109 Z" fill="#F6B3B0" stroke="#7A4A2E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M76 112 L58 110 M76 116 L60 120 M124 112 L142 110 M124 116 L140 120" stroke="#7A4A2E" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+  
+  <ellipse cx="76" cy="92" rx="7" ry="9" fill="#3B2A22"/>
+  <circle cx="78.5" cy="88.5" r="2.6" fill="#fff"/>
+  <ellipse cx="124" cy="92" rx="7" ry="9" fill="#3B2A22"/>
+  <circle cx="126.5" cy="88.5" r="2.6" fill="#fff"/><path d="M100 109 Q100 116 93 116 M100 109 Q100 116 107 116" fill="none" stroke="#7A4A2E" stroke-width="3" stroke-linecap="round"/>
+  <rect x="68" y="140" width="64" height="46" rx="6" fill="#BFE3D0" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="74" y="145" width="24" height="36" rx="3" fill="#FFFDF7"/>
+  <rect x="102" y="145" width="24" height="36" rx="3" fill="#FFFDF7"/>
+  <path d="M100 141 V185" stroke="#7A4A2E" stroke-width="3"/>
+  <path d="M79 154 H93 M79 162 H93 M107 154 H121 M107 162 H117" stroke="#E07F3C" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="70" cy="150" rx="11" ry="10" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="130" cy="150" rx="11" ry="10" fill="#F7A863" stroke="#7A4A2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  
+</svg>
