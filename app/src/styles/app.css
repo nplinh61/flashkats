@@ -123,3 +123,22 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 .flash-wrap .speak{position:absolute;right:16px;bottom:16px;z-index:2}
 .celebrate{text-align:center;color:var(--primary-ink);font-weight:700}
 .pomo .fn{white-space:nowrap}
+
+/* Practice modes, cloze and math */
+.qcard{flex:1;min-height:200px;display:grid;place-items:center;text-align:center;padding:24px;border-radius:28px;background:var(--surface);box-shadow:var(--sh)}
+.qcard .word{font-size:28px;font-weight:800;line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{min-height:56px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600;text-align:left}
+.choice.right{background:var(--mint);border-color:var(--mint-fg)}
+.choice.wrong{background:var(--rose);border-color:var(--rose-fg)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1;align-content:start}
+.tile{min-height:92px;padding:8px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;overflow-wrap:anywhere;transition:transform .15s,opacity .3s}
+.tile.on{background:var(--primary-soft);border-color:var(--primary)}
+.tile.bad{background:var(--rose);animation:shake .4s}
+.tile.gone{opacity:0;transform:scale(.8);pointer-events:none}
+@keyframes shake{25%{translate:-5px 0}75%{translate:5px 0}}
+@media (prefers-reduced-motion:reduce){.tile.bad{animation:none}.tile{transition:none}}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--primary);margin:0 2px}
+mark.blank{background:var(--primary-soft);color:var(--primary-ink);border-radius:6px;padding:0 6px;border-bottom:0}
+.cloze-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preview{padding:12px 16px;border-radius:16px;background:var(--surface);font-size:16px;line-height:1.5;white-space:pre-wrap}

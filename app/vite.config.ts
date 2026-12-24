@@ -9,6 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['mascot/*.png'],
+      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,webmanifest}'] },
       manifest: {
         name: 'Flashkats',
         short_name: 'Flashkats',

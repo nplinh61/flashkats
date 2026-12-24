@@ -4,6 +4,8 @@ import { Cami } from '../components/Cami'
 import { Confetti } from '../components/Confetti'
 import { Icon } from '../components/Icon'
 import { PomodoroChip } from '../components/Pomodoro'
+import { ClozeText, RichText } from '../components/RichText'
+import { clozeFilled, clozeMasked } from '../lib/cloze'
 import { db } from '../db/db'
 import { buildPracticeQueue, buildQueue, review } from '../db/study'
 import { daysAgo, reviewsPerDay, streakOf } from '../db/stats'
@@ -80,7 +82,9 @@ export function Study() {
   const speakLang = card ? ((flipped ? deckData?.speakBack : deckData?.speakFront) ?? null) : null
   const canSpeak = speakLang !== null && speechSupported() && hasVoice(speakLang)
   const readCard = useCallback(() => {
-    if (card && speakLang) speak(flipped ? card.back : card.front, speakLang)
+    if (!card || !speakLang) return
+    if (card.kind === 'cloze') speak(flipped ? clozeFilled(card.front) : clozeMasked(card.front), speakLang)
+    else speak(flipped ? card.back : card.front, speakLang)
   }, [card, flipped, speakLang])
 
   useEffect(() => {
@@ -169,14 +173,19 @@ export function Study() {
 
       {card && (
         <div className="flash-wrap">
-        <button className="flash" onClick={() => setFlipped(true)} style={{ background: SKIN_BG[skin], backgroundSize: SKIN_SIZE[skin] }} aria-label={flipped ? card.back : t.study.show}>
+        <button className="flash" onClick={() => setFlipped(true)} style={{ background: SKIN_BG[skin], backgroundSize: SKIN_SIZE[skin] }} aria-label={flipped ? clozeFilled(card.kind === 'cloze' ? card.front : card.back) : t.study.show}>
           <Cami pose={isLeech(card) ? 'surprise' : 'cheer'} className="cami" />
           {deck && <span className="st peach tag">{practice ? `${t.study.practiceTag} · ${deck}` : deck}</span>}
-          {flipped ? (
-            <span className="answer">{card.back}</span>
+          {card.kind === 'cloze' ? (
+            <>
+              <span className={flipped ? 'answer' : 'word'}><ClozeText text={card.front} reveal={flipped} /></span>
+              {!flipped && <span className="fn hint">{t.study.flipHint}</span>}
+            </>
+          ) : flipped ? (
+            <span className="answer"><RichText text={card.back} /></span>
           ) : (
             <>
-              <span className="word">{card.front}</span>
+              <span className="word"><RichText text={card.front} /></span>
               <span className="fn hint">{t.study.flipHint}</span>
             </>
           )}

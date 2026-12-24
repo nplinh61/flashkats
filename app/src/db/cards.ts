@@ -10,6 +10,7 @@ export interface CardInput {
   back: string
   tags?: string[]
   skin?: CardSkin
+  kind?: 'basic' | 'cloze'
 }
 
 export async function createCard(input: CardInput): Promise<Card> {
@@ -22,6 +23,7 @@ export async function createCard(input: CardInput): Promise<Card> {
     back: input.back.trim(),
     tags: input.tags ?? [],
     skin: input.skin ?? 'plain',
+    kind: input.kind ?? 'basic',
     introducedAt: null,
     createdAt: now,
     updatedAt: now,
@@ -30,7 +32,7 @@ export async function createCard(input: CardInput): Promise<Card> {
   return card
 }
 
-export async function updateCard(id: string, patch: Partial<Pick<Card, 'front' | 'back' | 'tags' | 'skin' | 'deckId'>>): Promise<void> {
+export async function updateCard(id: string, patch: Partial<Pick<Card, 'front' | 'back' | 'tags' | 'skin' | 'deckId' | 'kind'>>): Promise<void> {
   await db.cards.update(id, { ...patch, updatedAt: Date.now() })
 }
 

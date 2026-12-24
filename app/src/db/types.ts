@@ -31,7 +31,10 @@ export interface Card extends SrsState {
   id: string
   deckId: string
   front: string
+  /** Empty for cloze cards, where the answers sit inside the front text. */
   back: string
+  /** Missing means a basic card. */
+  kind?: 'basic' | 'cloze'
   tags: string[]
   skin: CardSkin
   /** Day the card was first studied, null while it is still new */

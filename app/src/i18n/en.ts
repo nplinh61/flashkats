@@ -76,5 +76,15 @@ export const en: Dict = {
     },
     settings: { celebrate: 'Effect when the goal is reached' },
   },
+  modes: {
+    paste: { button: 'Paste text', title: 'Quick cards', hint: 'One card per line, written as: question :: answer', placeholder: 'Capital of Vietnam :: Hanoi', create: 'Create {n} cards', none: 'No valid line yet', created: 'Created {n} cards' },
+    cloze: { basic: 'Basic', cloze: 'Fill in the blank', hide: 'Hide selection', hint: 'Select a word and tap the button, or write {{hidden word}}.', preview: 'Preview', note: 'Math: write it between two $ signs, like $x^2$.' },
+    run: {
+      typeHere: 'Type the answer', check: 'Check', next: 'Next', right: 'Correct!', wrong: 'Not quite. Answer:', close: 'Almost. Answer: {a}',
+      countRight: 'Count as right', countWrong: 'Count as wrong', needFour: 'Multiple choice needs at least 4 cards with different answers.',
+      needThree: 'Matching needs at least 3 cards.', noCards: 'This deck has no basic cards to practice.', score: '{ok} / {total} right on the first try',
+      time: 'Time', best: 'Best', newBest: 'New record!', again: 'Play again', back: 'Back to deck', note: 'Practice does not change your review schedule.',
+    },
+  },
   desktop: { quick: 'Quick search', decks: 'Decks', hints: 'Space flip · 1 to 4 rate · Ctrl Enter save' },
 }

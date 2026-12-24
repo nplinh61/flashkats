@@ -76,5 +76,15 @@ export const de: Dict = {
     },
     settings: { celebrate: 'Effekt bei erreichtem Ziel' },
   },
+  modes: {
+    paste: { button: 'Text einfügen', title: 'Schnelle Karten', hint: 'Eine Karte pro Zeile, so geschrieben: Frage :: Antwort', placeholder: 'Hauptstadt von Vietnam :: Hanoi', create: '{n} Karten erstellen', none: 'Noch keine gültige Zeile', created: '{n} Karten erstellt' },
+    cloze: { basic: 'Normal', cloze: 'Lückentext', hide: 'Auswahl verdecken', hint: 'Wort markieren und Knopf drücken, oder {{Wort}} schreiben.', preview: 'Vorschau', note: 'Mathe: zwischen zwei $ schreiben, zum Beispiel $x^2$.' },
+    run: {
+      typeHere: 'Antwort eingeben', check: 'Prüfen', next: 'Weiter', right: 'Richtig!', wrong: 'Nicht ganz. Antwort:', close: 'Fast. Antwort: {a}',
+      countRight: 'Als richtig werten', countWrong: 'Als falsch werten', needFour: 'Multiple Choice braucht mindestens 4 Karten mit verschiedenen Antworten.',
+      needThree: 'Zuordnen braucht mindestens 3 Karten.', noCards: 'Dieses Deck hat keine normalen Karten zum Üben.', score: '{ok} / {total} gleich beim ersten Mal richtig',
+      time: 'Zeit', best: 'Bestzeit', newBest: 'Neuer Rekord!', again: 'Nochmal', back: 'Zurück zum Deck', note: 'Üben ändert den Wiederholungsplan nicht.',
+    },
+  },
   desktop: { quick: 'Schnellsuche', decks: 'Decks', hints: 'Leertaste umdrehen · 1 bis 4 bewerten · Strg Enter speichern' },
 }

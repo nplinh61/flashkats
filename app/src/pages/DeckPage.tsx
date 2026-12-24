@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { DeckSheet } from '../components/DeckSheet'
+import { PasteSheet } from '../components/PasteSheet'
 import { Icon } from '../components/Icon'
 import { deleteDeck, updateDeck } from '../db/decks'
 import { importCsv } from '../db/cards'
@@ -8,6 +9,7 @@ import { useOverview } from '../db/queries'
 import { isNew } from '../db/study'
 import { KNOWN_INTERVAL, masteryOf } from '../db/stats'
 import type { Card } from '../db/types'
+import { clozeAnswers, clozeMasked } from '../lib/cloze'
 import { isLeech } from '../lib/leech'
 import { daysUntil, endOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
@@ -25,6 +27,7 @@ export function DeckPage() {
   const [query, setQuery] = useState('')
   const [note, setNote] = useState('')
   const [editing, setEditing] = useState(false)
+  const [pasting, setPasting] = useState(false)
   const [onlyLeech, setOnlyLeech] = useState(false)
   if (!data) return null
 
@@ -91,20 +94,21 @@ export function DeckPage() {
 
       <div style={{ display: 'flex', gap: 8 }}>
         <Link to={`/editor?deck=${id}`} className="btn btn-s" style={{ flex: 1 }}><Icon name="plus" small />{t.deck.addCard}</Link>
+        <button className="btn btn-s" style={{ flex: 1 }} onClick={() => setPasting(true)}>{t.modes.paste.button}</button>
         <button className="btn btn-s" style={{ flex: 1 }} onClick={() => fileRef.current?.click()}>{t.deck.importCsv}</button>
       </div>
 
       <section className="sec">
         <div className="sec-h"><h2>{t.deck.otherModes}</h2></div>
         <div className="list">
-          {([['modeQuiz', 'sky', '?'], ['modeType', 'lilac', 'Aa'], ['modeMatch', 'mint', '⇄'], ['modeExam', 'rose', '✓']] as const).map(([key, tint, g]) => (
-            <div className="row" key={key} aria-disabled="true" style={{ opacity: 0.6 }}>
+          {([['modeQuiz', 'sky', '?', 'quiz'], ['modeType', 'lilac', 'Aa', 'type'], ['modeMatch', 'mint', '⇄', 'match'], ['modeExam', 'rose', '✓', null]] as const).map(([key, tint, g, mode]) => (
+            <Link className="row" key={key} to={mode ? `/practice?mode=${mode}&deck=${id}` : '#'} aria-disabled={!mode || cards.length === 0} style={mode ? undefined : { opacity: 0.6, pointerEvents: 'none' }}>
               <span className={`ico ${tint}`}>{g}</span>
               <span className="grow">
                 <span className="ttl" style={{ display: 'block' }}>{t.deck[key]}</span>
-                <span className="meta">{key === 'modeType' ? t.deck.modeTypeHint : t.deck.soon}</span>
+                <span className="meta">{key === 'modeType' ? t.deck.modeTypeHint : mode ? t.modes.run.note : t.deck.soon}</span>
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -129,8 +133,8 @@ export function DeckPage() {
             {shown.map((c) => (
               <Link key={c.id} to={`/editor?card=${c.id}`} className="row">
                 <span className="grow">
-                  <span className="ttl" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.front}</span>
-                  <span className="meta" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.back}</span>
+                  <span className="ttl" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.kind === 'cloze' ? clozeMasked(c.front) : c.front}</span>
+                  <span className="meta" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.kind === 'cloze' ? clozeAnswers(c.front).join(', ') : c.back}</span>
                 </span>
                 {isLeech(c) && <span className="st rose">{t.extras.leech.badge}</span>}
                 <span className={`st ${STATUS_TINT[statusOf(c)]}`}>{t.deck.status[statusOf(c)]}</span>
@@ -139,6 +143,7 @@ export function DeckPage() {
           </div>
         )}
       </section>
+      {pasting && <PasteSheet deckId={id} onClose={() => setPasting(false)} onDone={(n) => { setPasting(false); setNote(f(t.modes.paste.created, { n })); setTimeout(() => setNote(''), 2500) }} />}
       {editing && <DeckSheet data={data} deck={deck} onClose={() => setEditing(false)} />}
       {note && <div className="toast" role="status">{note}</div>}
     </div>

@@ -3,6 +3,7 @@ import { Shell } from './components/Shell'
 import { DeckPage } from './pages/DeckPage'
 import { Editor } from './pages/Editor'
 import { Home } from './pages/Home'
+import { Practice } from './pages/Practice'
 import { Library } from './pages/Library'
 import { Settings } from './pages/Settings'
 import { Stats } from './pages/Stats'
@@ -20,6 +21,7 @@ export function App() {
           <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="study" element={<Study />} />
+        <Route path="practice" element={<Practice />} />
         <Route path="editor" element={<Editor />} />
       </Routes>
     </HashRouter>

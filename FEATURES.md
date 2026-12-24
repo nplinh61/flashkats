@@ -27,14 +27,14 @@
 | 3 | Đồng hồ tập trung Pomodoro | S ✅ | không |
 | 4 | Đánh dấu thẻ hay quên (leech) | S ✅ | không |
 | 5 | Cami phản ứng theo ngữ cảnh | S ✅ | không |
-| 6 | Tạo thẻ nhanh từ văn bản dán vào | M | không |
-| 7 | Thẻ điền chỗ trống (cloze) | M | không |
-| 8 | Công thức toán LaTeX | M | không |
+| 6 | Tạo thẻ nhanh từ văn bản dán vào | M ✅ | không |
+| 7 | Thẻ điền chỗ trống (cloze) | M ✅ | không |
+| 8 | Công thức toán LaTeX | M ✅ | không |
 | 9 | Ảnh trong thẻ (chọn từ thư viện ảnh) | M | không |
-| 10 | Chế độ học: Gõ đáp án | M | không |
-| 11 | Chế độ học: Trắc nghiệm | M | không |
+| 10 | Chế độ học: Gõ đáp án | M ✅ | không |
+| 11 | Chế độ học: Trắc nghiệm | M ✅ | không |
 | 12 | Sticker để sưu tầm | M | #1 |
-| 13 | Chế độ học: Ghép cặp | M | không |
+| 13 | Chế độ học: Ghép cặp | M ✅ | không |
 | 14 | Thử thách hằng ngày | M | #1 |
 | 15 | Thống kê nâng cao | M | không |
 | 16 | Xuất bộ thẻ ra PDF để in | M | không |

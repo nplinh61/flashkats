@@ -74,6 +74,16 @@ export const vi = {
     },
     settings: { celebrate: 'Hiệu ứng khi đạt mục tiêu' },
   },
+  modes: {
+    paste: { button: 'Dán văn bản', title: 'Tạo thẻ nhanh', hint: 'Mỗi dòng một thẻ, viết dạng: câu hỏi :: đáp án', placeholder: 'Thủ đô Việt Nam :: Hà Nội', create: 'Tạo {n} thẻ', none: 'Chưa có dòng hợp lệ', created: 'Đã tạo {n} thẻ' },
+    cloze: { basic: 'Thẻ thường', cloze: 'Điền chỗ trống', hide: 'Che phần đã chọn', hint: 'Chọn từ cần che rồi bấm nút, hoặc viết {{từ cần che}}.', preview: 'Xem trước', note: 'Công thức toán: viết giữa hai dấu $, ví dụ $x^2$.' },
+    run: {
+      typeHere: 'Gõ đáp án', check: 'Kiểm tra', next: 'Tiếp', right: 'Đúng rồi!', wrong: 'Chưa đúng. Đáp án:', close: 'Gần đúng. Đáp án: {a}',
+      countRight: 'Tính là đúng', countWrong: 'Tính là sai', needFour: 'Trắc nghiệm cần ít nhất 4 thẻ có đáp án khác nhau.',
+      needThree: 'Ghép cặp cần ít nhất 3 thẻ.', noCards: 'Bộ thẻ chưa có thẻ thường để luyện.', score: '{ok} / {total} thẻ đúng ngay lần đầu',
+      time: 'Thời gian', best: 'Kỷ lục', newBest: 'Kỷ lục mới!', again: 'Chơi lại', back: 'Về bộ thẻ', note: 'Luyện tập không đổi lịch ôn.',
+    },
+  },
   desktop: { quick: 'Tìm nhanh', decks: 'Bộ thẻ', hints: 'Space lật thẻ · 1 đến 4 chấm điểm · Ctrl Enter lưu' },
 }
 

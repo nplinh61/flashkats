@@ -1,10 +1,13 @@
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { createCard, deleteCard, updateCard } from '../db/cards'
 import { db } from '../db/db'
 import { useOverview } from '../db/queries'
 import type { CardSkin } from '../db/types'
 import { SKIN_BG, SKIN_ORDER, SKIN_SIZE } from '../lib/skins'
+import { ClozeText, RichText } from '../components/RichText'
+import { hasCloze } from '../lib/cloze'
+import { hasMath } from '../lib/math'
 import { isLeech } from '../lib/leech'
 import { useT } from '../lib/useT'
 
@@ -24,12 +27,14 @@ export function Editor() {
   const [side, setSide] = useState<Side>('front')
   const [tagDraft, setTagDraft] = useState('')
   const [leech, setLeech] = useState(false)
+  const [kind, setKind] = useState<'basic' | 'cloze'>('basic')
+  const areaRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
     if (!cardId) return
     db.cards.get(cardId).then((c) => {
       if (!c) return
-      setDeckId(c.deckId); setFront(c.front); setBack(c.back); setTags(c.tags); setSkin(c.skin); setLeech(isLeech(c))
+      setDeckId(c.deckId); setFront(c.front); setBack(c.back); setTags(c.tags); setSkin(c.skin); setLeech(isLeech(c)); setKind(c.kind ?? 'basic')
     })
   }, [cardId])
 
@@ -38,13 +43,15 @@ export function Editor() {
   }, [data, deckId])
 
   if (!data) return null
-  const valid = deckId !== '' && front.trim() !== '' && back.trim() !== ''
+  const cloze = kind === 'cloze'
+  const valid = deckId !== '' && front.trim() !== '' && (cloze ? hasCloze(front) : back.trim() !== '')
   const backTo = deckId ? `/deck/${deckId}` : '/library'
 
   async function persist(): Promise<boolean> {
     if (!valid) return false
-    if (cardId) await updateCard(cardId, { deckId, front: front.trim(), back: back.trim(), tags, skin })
-    else await createCard({ deckId, front, back, tags, skin })
+    const fields = { deckId, front: front.trim(), back: cloze ? '' : back.trim(), tags, skin, kind }
+    if (cardId) await updateCard(cardId, fields)
+    else await createCard(fields)
     return true
   }
 
@@ -74,8 +81,16 @@ export function Editor() {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); void save() }
   }
 
-  const value = side === 'front' ? front : back
-  const setValue = side === 'front' ? setFront : setBack
+  const activeSide = cloze ? 'front' : side
+  const value = activeSide === 'front' ? front : back
+  const setValue = activeSide === 'front' ? setFront : setBack
+
+  function hideSelection() {
+    const el = areaRef.current
+    if (!el || el.selectionStart === el.selectionEnd) return
+    const { selectionStart: a, selectionEnd: b } = el
+    setFront(`${front.slice(0, a)}{{${front.slice(a, b)}}}${front.slice(b)}`)
+  }
 
   return (
     <div className="page solo" onKeyDown={onKey}>
@@ -93,15 +108,34 @@ export function Editor() {
       </label>
 
       <div className="seg" role="tablist">
-        {(['front', 'back'] as const).map((s) => (
-          <button key={s} role="tab" aria-selected={side === s} className={side === s ? 'on' : ''} onClick={() => setSide(s)}>{t.editor[s]}</button>
+        {(['basic', 'cloze'] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={kind === k} className={kind === k ? 'on' : ''} onClick={() => setKind(k)}>{t.modes.cloze[k]}</button>
         ))}
       </div>
 
+      {!cloze && <div className="seg" role="tablist">
+        {(['front', 'back'] as const).map((s) => (
+          <button key={s} role="tab" aria-selected={side === s} className={side === s ? 'on' : ''} onClick={() => setSide(s)}>{t.editor[s]}</button>
+        ))}
+      </div>}
+
       <div className="card paper" style={{ background: SKIN_BG[skin], backgroundSize: SKIN_SIZE[skin] }}>
-        <textarea autoFocus value={value} onChange={(e) => setValue(e.target.value)} aria-label={t.editor[side]}
-          placeholder={side === 'front' ? t.editor.frontPlaceholder : t.editor.backPlaceholder} />
+        <textarea ref={areaRef} autoFocus value={value} onChange={(e) => setValue(e.target.value)} aria-label={t.editor[activeSide]}
+          placeholder={activeSide === 'front' ? t.editor.frontPlaceholder : t.editor.backPlaceholder} />
       </div>
+
+      {cloze && (
+        <div className="cloze-tools">
+          <button type="button" className="btn btn-s sm" onClick={hideSelection}>{t.modes.cloze.hide}</button>
+          <span className="fn">{t.modes.cloze.hint}</span>
+        </div>
+      )}
+      <p className="fn">{t.modes.cloze.note}</p>
+      {(cloze || hasMath(front) || hasMath(back)) && front.trim() !== '' && (
+        <div className="preview"><span className="fn">{t.modes.cloze.preview}</span><br />
+          {cloze ? <ClozeText text={front} reveal={false} /> : <><RichText text={front} /><br /><RichText text={back} /></>}
+        </div>
+      )}
 
       {leech && <p className="st rose" style={{ height: 'auto', padding: '8px 12px', lineHeight: 1.4 }}>{t.extras.leech.hint}</p>}
 
