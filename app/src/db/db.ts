@@ -1,0 +1,23 @@
+import Dexie, { type Table } from 'dexie'
+import type { Card, Deck, Folder, ReviewLog, Tombstone } from './types'
+
+class FlashkatsDb extends Dexie {
+  folders!: Table<Folder, string>
+  decks!: Table<Deck, string>
+  cards!: Table<Card, string>
+  logs!: Table<ReviewLog, string>
+  tombstones!: Table<Tombstone, string>
+
+  constructor(name = 'flashkats') {
+    super(name)
+    this.version(1).stores({
+      folders: 'id, updatedAt',
+      decks: 'id, folderId, updatedAt',
+      cards: 'id, deckId, due, updatedAt',
+      logs: 'id, cardId, deckId, at',
+    })
+    this.version(2).stores({ tombstones: 'id' })
+  }
+}
+
+export const db = new FlashkatsDb()

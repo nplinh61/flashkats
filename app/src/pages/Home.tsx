@@ -1,0 +1,120 @@
+import { Link } from 'react-router-dom'
+import { Cami } from '../components/Cami'
+import { Icon } from '../components/Icon'
+import { useOverview } from '../db/queries'
+import { isNew } from '../db/study'
+import { masteryOf, reviewsPerDay, streakOf } from '../db/stats'
+import { greeting, longDate } from '../lib/format'
+import { useSettings } from '../lib/settings'
+import { daysUntil, endOfDay, startOfDay } from '../lib/time'
+import { useT } from '../lib/useT'
+
+const MIN_PER_CARD = 0.5
+
+export function Home() {
+  const { t, f, lang } = useT()
+  const { newPerDay, dailyGoal } = useSettings()
+  const data = useOverview()
+  if (!data) return null
+
+  const now = Date.now()
+  const end = endOfDay(now)
+  const dueOf = (deckId: string) => data.cards.filter((c) => c.deckId === deckId && !isNew(c) && c.due <= end).length
+  const introducedToday = data.cards.filter((c) => c.introducedAt !== null && c.introducedAt >= startOfDay(now)).length
+  const newLeft = Math.max(0, newPerDay - introducedToday)
+  const newAvailable = Math.min(newLeft, data.cards.filter(isNew).length)
+  const dueTotal = data.cards.filter((c) => !isNew(c) && c.due <= end).length + newAvailable
+  const doneToday = data.logs.filter((l) => l.at >= startOfDay(now)).length
+  const streak = streakOf(reviewsPerDay(data.logs), now)
+  const dueDecks = data.decks.map((d) => ({ deck: d, due: dueOf(d.id) })).filter((x) => x.due > 0)
+  const exam = data.decks
+    .filter((d) => d.examDate !== null && daysUntil(d.examDate, now) >= 0)
+    .sort((a, b) => a.examDate! - b.examDate!)[0]
+  const empty = data.decks.length === 0
+
+  return (
+    <div className="page">
+      <header className="top" style={{ alignItems: 'flex-start' }}>
+        <div>
+          <div className="fn" style={{ textTransform: 'capitalize' }}>{longDate(now, lang)}</div>
+          <h1 className="lt">{greeting(lang, new Date(now).getHours())}</h1>
+        </div>
+        <span className="pill pinkt"><Icon name="flame" small />{f(t.home.streak, { n: streak })}</span>
+      </header>
+
+      {empty ? (
+        <div className="card empty">
+          <Cami pose="happy" />
+          <p className="sub">{t.home.emptyHint}</p>
+          <Link to="/library?new=1" className="btn btn-p">{t.home.createDeck}</Link>
+        </div>
+      ) : (
+        <section className="hero">
+          <div className="bubble">{dueTotal > 0 ? t.home.bubbleDue : t.home.bubbleDone}</div>
+          {dueTotal > 0 ? (
+            <>
+              <span className="fn" style={{ color: 'var(--primary-ink)' }}>{t.home.dueToday}</span>
+              <span className="big num">{dueTotal}</span>
+              <span className="hl">{t.home.cardsUnit}</span>
+              <div className="meta" style={{ marginTop: 6, maxWidth: 150, color: 'var(--ink)', opacity: 0.7 }}>
+                {f(t.home.minutes, { n: Math.max(1, Math.round(dueTotal * MIN_PER_CARD)) })}
+              </div>
+              <Link to="/study" className="btn btn-p" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>
+                <Icon name="play" small />{t.home.start}
+              </Link>
+            </>
+          ) : (
+            <>
+              <span className="big" style={{ fontSize: 36, marginTop: 28 }}>{t.home.allDone}</span>
+              <span className="sub" style={{ maxWidth: 150, marginTop: 8 }}>{t.home.allDoneHint}</span>
+            </>
+          )}
+          <Cami pose={dueTotal > 0 ? 'main' : 'sleep'} alt="Cami" />
+        </section>
+      )}
+
+      {!empty && (
+        <div className="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="top">
+            <span className="hl">{t.home.goal}</span>
+            <span className="num"><b>{Math.min(doneToday, dailyGoal)}</b> <span className="sub">/ {dailyGoal} {t.home.cardsUnit}</span></span>
+          </div>
+          <div className="bar"><i style={{ width: `${Math.min(100, (doneToday / dailyGoal) * 100)}%` }} /></div>
+        </div>
+      )}
+
+      {dueDecks.length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><h2>{t.home.dueDecks}</h2><Link to="/library">{t.common.all}</Link></div>
+          <div className="list">
+            {dueDecks.map(({ deck, due }) => (
+              <Link key={deck.id} to={`/deck/${deck.id}`} className="row">
+                <span className={`ico ${deck.tint}`}>{deck.glyph}</span>
+                <span className="grow">
+                  <span className="ttl" style={{ display: 'block' }}>{deck.name}</span>
+                  <span className="meta">{f(t.home.dueMeta, { n: due })}</span>
+                </span>
+                <svg className="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {exam && (
+        <section className="sec">
+          <div className="sec-h"><h2>{t.home.exam}</h2></div>
+          <Link to={`/deck/${exam.id}`} className="card pad" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+            <span className={`ico ${exam.tint}`} style={{ width: 52, height: 52, borderRadius: 14 }}>{exam.glyph}</span>
+            <span className="grow">
+              <span className="ttl" style={{ display: 'block' }}>{exam.name}</span>
+              <span className="meta">
+                {f(t.home.examLeft, { n: daysUntil(exam.examDate!, now), m: masteryOf(data.cards.filter((c) => c.deckId === exam.id)) })}
+              </span>
+            </span>
+          </Link>
+        </section>
+      )}
+    </div>
+  )
+}

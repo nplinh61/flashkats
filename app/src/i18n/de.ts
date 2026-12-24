@@ -1,0 +1,65 @@
+import type { Dict } from './vi'
+
+export const de: Dict = {
+  appName: 'Flashkats',
+  tab: { home: 'Heute', library: 'Bibliothek', stats: 'Statistik', settings: 'Einstellungen' },
+  common: {
+    cancel: 'Abbrechen', save: 'Speichern', delete: 'Löschen', back: 'Zurück', cards: 'Karten', all: 'Alle',
+    search: 'Suchen', close: 'Schließen', create: 'Erstellen', edit: 'Bearbeiten', confirmDelete: 'Das lässt sich nicht rückgängig machen. Fortfahren?',
+  },
+  home: {
+    greetMorning: 'Guten Morgen', greetAfternoon: 'Guten Tag', greetEvening: 'Guten Abend',
+    streak: '{n} Tage', dueToday: 'Heute zu wiederholen', minutes: 'Etwa {n} Min.', start: 'Lernen starten',
+    cardsUnit: 'Karten', allDone: 'Alles erledigt!', allDoneHint: 'Heute sind keine Karten mehr offen. Cami macht ein Nickerchen.',
+    emptyHint: 'Erstelle dein erstes Deck, um zu starten.', createDeck: 'Deck erstellen',
+    goal: 'Tagesziel', goalValue: '{done} / {goal} Karten', dueDecks: 'Fällig',
+    dueMeta: '{n} Karten fällig', exam: 'Nächste Prüfung', examLeft: 'Noch {n} Tage · {m}% gelernt',
+    bubbleDue: 'Miau! Lass uns heute zusammen lernen.', bubbleDone: 'Super, für heute bist du fertig!',
+  },
+  study: {
+    show: 'Antwort zeigen', end: 'Sitzung beenden', empty: 'Keine Karten zum Wiederholen.', flipHint: 'Tippen zum Umdrehen',
+    rate: { 0: 'Vergessen', 1: 'Schwer', 2: 'Gut', 3: 'Leicht' },
+    resultTitle: 'Sitzung geschafft!', resultBody: 'Du wusstest {ok} von {total} Karten. Cami ist stolz.',
+    reviewed: 'Karten gelernt', recalled: 'Gewusst', home: 'Zur Startseite', again: '{n} schwere Karten wiederholen',
+    streak: '{n} Tage in Folge', keys: 'Leertaste: umdrehen · 1 bis 4: bewerten',
+  },
+  library: {
+    title: 'Bibliothek', searchPlaceholder: 'Decks suchen', newDeck: 'Neues Deck', pinned: 'Angeheftet', folders: 'Semester',
+    cardsMastery: '{n} Karten · {m}% gelernt', due: '{n} fällig', allDone: 'Alles wiederholt', empty: 'Noch keine Decks.',
+    deckName: 'Name des Decks', folder: 'Semester oder Ordner', noFolder: 'Keiner', newFolder: 'Neuer Ordner',
+    examDate: 'Prüfungsdatum', color: 'Farbe',
+  },
+  deck: {
+    cardsCount: 'Karten', dueCount: 'fällig', examIn: 'Tage bis zur Prüfung', learned: '{k} / {n} Karten gelernt',
+    studyDue: '{n} fällige Karten lernen', studyNone: 'Üben', otherModes: 'Weitere Lernarten', soon: 'Bald verfügbar',
+    modeQuiz: 'Multiple Choice', modeType: 'Antwort tippen', modeMatch: 'Zuordnen', modeExam: 'Probeprüfung',
+    modeTypeHint: 'Akzeptiert ue, oe, ae, ss', cardsTitle: 'Karten', addCard: 'Karte hinzufügen', importCsv: 'CSV importieren',
+    imported: '{n} Karten importiert', status: { new: 'Neu', learning: 'Lernt', known: 'Gelernt' },
+    emptyCards: 'Dieses Deck ist leer. Füge die erste Karte hinzu.', rename: 'Umbenennen', pin: 'Anheften', unpin: 'Lösen',
+    deleteDeck: 'Deck löschen', searchCards: 'Im Deck suchen',
+  },
+  editor: {
+    newCard: 'Neue Karte', editCard: 'Karte bearbeiten', deck: 'Deck', front: 'Vorderseite', back: 'Rückseite',
+    skin: 'Kartenstil', tags: 'Tags', addTag: 'Tag hinzufügen', saveAndNew: 'Speichern und weitere Karte', chosen: 'Gewählt',
+    frontPlaceholder: 'Frage oder Wort zum Merken', backPlaceholder: 'Antwort',
+    skins: { plain: 'Schlicht', grid: 'Kariert', peach: 'Pfirsich', mint: 'Minze', dots: 'Gepunktet' },
+  },
+  stats: {
+    title: 'Statistik', week: 'Letzte 7 Tage', month: 'Letzte 30 Tage', year: 'Letzte 12 Wochen', reviewed: 'Karten gelernt',
+    up: '{n}% mehr als zuvor', down: '{n}% weniger als zuvor', same: 'Wie zuvor',
+    range: { week: 'Woche', month: 'Monat', year: 'Jahr' }, heat: 'Aktivität', less: 'Weniger', more: 'Mehr',
+    recall: 'Behaltensquote pro Deck', badges: 'Abzeichen', badgeCount: '{n} von {m}',
+    streak7: '7 Tage am Stück', cards100: '100 Karten', owl: 'Nachteule', tipCards: '{n} Karten',
+  },
+  settings: {
+    title: 'Einstellungen', mascot: 'Dein Maskottchen', rename: 'Umbenennen', appearance: 'Darstellung', color: 'Akzentfarbe',
+    mode: 'Modus', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch', study: 'Lernen', language: 'Sprache',
+    newPerDay: 'Neue Karten pro Tag', goal: 'Tagesziel', data: 'Daten', export: 'Backup exportieren',
+    import: 'Backup importieren', imported: 'Daten importiert', footer: 'Flashkats {v} · Kostenlos, ohne Werbung',
+    local: 'Daten liegen auf diesem Gerät', themes: { cam: 'Orange Katze', lavender: 'Lavendel', mint: 'Minze', peach: 'Pfirsichrosa', sky: 'Himmelblau', butter: 'Butter' },
+    badFile: 'Diese Datei hat das falsche Format',
+    sync: 'Google Drive Sync', clientId: 'Google Client ID', syncNow: 'Jetzt synchronisieren', syncing: 'Synchronisiere...',
+    synced: 'Synchronisiert', syncFail: 'Synchronisierung fehlgeschlagen', lastSync: 'Zuletzt: {time}', never: 'Noch nicht synchronisiert', syncHint: 'Client ID aus Google Cloud einfügen (siehe README).',
+  },
+  desktop: { quick: 'Schnellsuche', decks: 'Decks', hints: 'Leertaste umdrehen · 1 bis 4 bewerten · Strg Enter speichern' },
+}

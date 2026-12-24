@@ -1,0 +1,65 @@
+import type { Dict } from './vi'
+
+export const en: Dict = {
+  appName: 'Flashkats',
+  tab: { home: 'Today', library: 'Library', stats: 'Stats', settings: 'Settings' },
+  common: {
+    cancel: 'Cancel', save: 'Save', delete: 'Delete', back: 'Back', cards: 'cards', all: 'All',
+    search: 'Search', close: 'Close', create: 'Create', edit: 'Edit', confirmDelete: 'This cannot be undone. Continue?',
+  },
+  home: {
+    greetMorning: 'Good morning', greetAfternoon: 'Good afternoon', greetEvening: 'Good evening',
+    streak: '{n} days', dueToday: 'To review today', minutes: 'About {n} min', start: 'Start review',
+    cardsUnit: 'cards', allDone: 'All done!', allDoneHint: 'No cards left today. Cami is going to nap.',
+    emptyHint: 'Create your first deck to begin.', createDeck: 'Create deck',
+    goal: 'Today’s goal', goalValue: '{done} / {goal} cards', dueDecks: 'Due',
+    dueMeta: '{n} cards due', exam: 'Upcoming exam', examLeft: '{n} days left · {m}% learned',
+    bubbleDue: 'Meow! Let’s study together today.', bubbleDone: 'Great job, you are done for today!',
+  },
+  study: {
+    show: 'Show answer', end: 'End session', empty: 'No cards to review.', flipHint: 'Tap to flip',
+    rate: { 0: 'Forgot', 1: 'Hard', 2: 'Good', 3: 'Easy' },
+    resultTitle: 'Session complete!', resultBody: 'You remembered {ok} of {total} cards. Cami is proud.',
+    reviewed: 'Cards reviewed', recalled: 'Recalled', home: 'Back home', again: 'Review {n} hard cards',
+    streak: '{n} day streak', keys: 'Space: flip · 1 to 4: rate',
+  },
+  library: {
+    title: 'Library', searchPlaceholder: 'Search decks', newDeck: 'New deck', pinned: 'Pinned', folders: 'Semesters',
+    cardsMastery: '{n} cards · {m}% learned', due: '{n} due', allDone: 'All reviewed', empty: 'No decks yet.',
+    deckName: 'Deck name', folder: 'Semester or folder', noFolder: 'None', newFolder: 'New folder',
+    examDate: 'Exam date', color: 'Color',
+  },
+  deck: {
+    cardsCount: 'cards', dueCount: 'due', examIn: 'days to exam', learned: 'Learned {k} / {n} cards',
+    studyDue: 'Review {n} due cards', studyNone: 'Practice', otherModes: 'Other ways to study', soon: 'Coming soon',
+    modeQuiz: 'Multiple choice', modeType: 'Type the answer', modeMatch: 'Matching', modeExam: 'Mock exam',
+    modeTypeHint: 'Accepts ue, oe, ae, ss', cardsTitle: 'Cards', addCard: 'Add card', importCsv: 'Import CSV',
+    imported: 'Imported {n} cards', status: { new: 'New', learning: 'Learning', known: 'Known' },
+    emptyCards: 'This deck is empty. Add your first card.', rename: 'Rename', pin: 'Pin', unpin: 'Unpin',
+    deleteDeck: 'Delete deck', searchCards: 'Search this deck',
+  },
+  editor: {
+    newCard: 'New card', editCard: 'Edit card', deck: 'Deck', front: 'Front', back: 'Back',
+    skin: 'Card style', tags: 'Tags', addTag: 'Add tag', saveAndNew: 'Save and add another', chosen: 'Selected',
+    frontPlaceholder: 'Question or word to remember', backPlaceholder: 'Answer',
+    skins: { plain: 'Plain', grid: 'Grid paper', peach: 'Peach', mint: 'Mint', dots: 'Polka dots' },
+  },
+  stats: {
+    title: 'Stats', week: 'Last 7 days', month: 'Last 30 days', year: 'Last 12 weeks', reviewed: 'cards reviewed',
+    up: 'Up {n}% from the last period', down: 'Down {n}% from the last period', same: 'Same as the last period',
+    range: { week: 'Week', month: 'Month', year: 'Year' }, heat: 'Activity', less: 'Less', more: 'More',
+    recall: 'Recall by deck', badges: 'Badges', badgeCount: '{n} of {m}',
+    streak7: '7 days in a row', cards100: '100 cards', owl: 'Night owl', tipCards: '{n} cards',
+  },
+  settings: {
+    title: 'Settings', mascot: 'Your mascot', rename: 'Rename', appearance: 'Appearance', color: 'Accent color',
+    mode: 'Mode', light: 'Light', dark: 'Dark', auto: 'Auto', study: 'Study', language: 'Language',
+    newPerDay: 'New cards per day', goal: 'Daily goal', data: 'Data', export: 'Export backup',
+    import: 'Import backup', imported: 'Data imported', footer: 'Flashkats {v} · Free, no ads',
+    local: 'Data is stored on this device', themes: { cam: 'Orange cat', lavender: 'Lavender', mint: 'Mint', peach: 'Peach pink', sky: 'Sky blue', butter: 'Butter' },
+    badFile: 'This file has the wrong format',
+    sync: 'Google Drive sync', clientId: 'Google Client ID', syncNow: 'Sync now', syncing: 'Syncing...',
+    synced: 'Synced', syncFail: 'Sync failed', lastSync: 'Last: {time}', never: 'Not synced yet', syncHint: 'Paste the Client ID from Google Cloud (see README).',
+  },
+  desktop: { quick: 'Quick search', decks: 'Decks', hints: 'Space flip · 1 to 4 rate · Ctrl Enter save' },
+}

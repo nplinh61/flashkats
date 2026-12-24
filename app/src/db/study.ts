@@ -1,0 +1,47 @@
+import { db } from './db'
+import type { Card, ReviewLog } from './types'
+import type { Rating } from '../srs/types'
+import { sm2 } from '../srs/sm2'
+import { newId } from '../lib/id'
+import { endOfDay, startOfDay } from '../lib/time'
+
+export const isNew = (card: Card): boolean => card.introducedAt === null
+
+export interface QueueOptions {
+  deckId?: string
+  newPerDay: number
+  now?: number
+}
+
+/** Due cards first (oldest first), then new cards up to the daily limit. */
+export async function buildQueue({ deckId, newPerDay, now = Date.now() }: QueueOptions): Promise<Card[]> {
+  const cards = deckId ? await db.cards.where('deckId').equals(deckId).toArray() : await db.cards.toArray()
+  const dueEnd = endOfDay(now)
+  const due = cards.filter((c) => !isNew(c) && c.due <= dueEnd).sort((a, b) => a.due - b.due)
+  const introducedToday = (await db.cards.where('updatedAt').aboveOrEqual(startOfDay(now)).toArray())
+    .filter((c) => c.introducedAt !== null && c.introducedAt >= startOfDay(now)).length
+  const room = Math.max(0, newPerDay - introducedToday)
+  const fresh = cards.filter(isNew).sort((a, b) => a.createdAt - b.createdAt).slice(0, room)
+  return [...due, ...fresh]
+}
+
+export async function dueCount(deckId?: string, now = Date.now()): Promise<number> {
+  const cards = deckId ? await db.cards.where('deckId').equals(deckId).toArray() : await db.cards.toArray()
+  const end = endOfDay(now)
+  return cards.filter((c) => !isNew(c) && c.due <= end).length
+}
+
+export async function review(card: Card, rating: Rating, now = Date.now()): Promise<Card> {
+  const next: Card = {
+    ...card,
+    ...sm2.next(card, rating, now),
+    introducedAt: card.introducedAt ?? now,
+    updatedAt: now,
+  }
+  const log: ReviewLog = { id: newId(), cardId: card.id, deckId: card.deckId, at: now, rating }
+  await db.transaction('rw', db.cards, db.logs, async () => {
+    await db.cards.put(next)
+    await db.logs.add(log)
+  })
+  return next
+}

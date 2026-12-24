@@ -1,0 +1,65 @@
+export const vi = {
+  appName: 'Flashkats',
+  tab: { home: 'Hôm nay', library: 'Thư viện', stats: 'Thống kê', settings: 'Cài đặt' },
+  common: {
+    cancel: 'Hủy', save: 'Lưu', delete: 'Xóa', back: 'Quay lại', cards: 'thẻ', all: 'Tất cả',
+    search: 'Tìm kiếm', close: 'Đóng', create: 'Tạo', edit: 'Sửa', confirmDelete: 'Xóa không thể hoàn tác. Tiếp tục?',
+  },
+  home: {
+    greetMorning: 'Chào buổi sáng', greetAfternoon: 'Chào buổi chiều', greetEvening: 'Chào buổi tối',
+    streak: '{n} ngày', dueToday: 'Cần ôn hôm nay', minutes: 'Khoảng {n} phút', start: 'Bắt đầu ôn',
+    cardsUnit: 'thẻ', allDone: 'Xong hết rồi!', allDoneHint: 'Hôm nay không còn thẻ nào. Cami đi ngủ đây.',
+    emptyHint: 'Tạo bộ thẻ đầu tiên để bắt đầu.', createDeck: 'Tạo bộ thẻ',
+    goal: 'Mục tiêu hôm nay', goalValue: '{done} / {goal} thẻ', dueDecks: 'Đến hạn',
+    dueMeta: '{n} thẻ đến hạn', exam: 'Sắp thi', examLeft: 'Còn {n} ngày · đã thuộc {m}%',
+    bubbleDue: 'Meo! Hôm nay mình ôn cùng nhau nhé.', bubbleDone: 'Giỏi quá, hôm nay xong rồi!',
+  },
+  study: {
+    show: 'Hiện đáp án', end: 'Kết thúc phiên', empty: 'Không có thẻ nào cần ôn.', flipHint: 'Chạm để lật',
+    rate: { 0: 'Quên', 1: 'Khó', 2: 'Được', 3: 'Dễ' },
+    resultTitle: 'Xong phiên học!', resultBody: 'Bạn nhớ {ok} trên {total} thẻ. Cami tự hào lắm.',
+    reviewed: 'Thẻ đã ôn', recalled: 'Nhớ được', home: 'Về trang chủ', again: 'Ôn lại {n} thẻ khó',
+    streak: 'Chuỗi {n} ngày', keys: 'Space: lật · 1 đến 4: chấm điểm',
+  },
+  library: {
+    title: 'Thư viện', searchPlaceholder: 'Tìm bộ thẻ', newDeck: 'Bộ thẻ mới', pinned: 'Đã ghim', folders: 'Học kỳ',
+    cardsMastery: '{n} thẻ · thuộc {m}%', due: '{n} đến hạn', allDone: 'Đã ôn xong', empty: 'Chưa có bộ thẻ nào.',
+    deckName: 'Tên bộ thẻ', folder: 'Học kỳ hoặc thư mục', noFolder: 'Không có', newFolder: 'Thư mục mới',
+    examDate: 'Ngày thi', color: 'Màu',
+  },
+  deck: {
+    cardsCount: 'thẻ', dueCount: 'cần ôn', examIn: 'ngày đến kỳ thi', learned: 'Đã thuộc {k} / {n} thẻ',
+    studyDue: 'Ôn {n} thẻ đến hạn', studyNone: 'Ôn tập', otherModes: 'Cách học khác', soon: 'Sắp có',
+    modeQuiz: 'Trắc nghiệm', modeType: 'Gõ đáp án', modeMatch: 'Ghép cặp', modeExam: 'Thi thử',
+    modeTypeHint: 'Chấp nhận ue, oe, ae, ss', cardsTitle: 'Thẻ', addCard: 'Thêm thẻ', importCsv: 'Nhập CSV',
+    imported: 'Đã nhập {n} thẻ', status: { new: 'Mới', learning: 'Đang học', known: 'Đã thuộc' },
+    emptyCards: 'Bộ thẻ còn trống. Thêm thẻ đầu tiên nhé.', rename: 'Đổi tên', pin: 'Ghim', unpin: 'Bỏ ghim',
+    deleteDeck: 'Xóa bộ thẻ', searchCards: 'Tìm trong bộ thẻ',
+  },
+  editor: {
+    newCard: 'Thẻ mới', editCard: 'Sửa thẻ', deck: 'Bộ thẻ', front: 'Mặt trước', back: 'Mặt sau',
+    skin: 'Kiểu thẻ', tags: 'Nhãn', addTag: 'Thêm nhãn', saveAndNew: 'Lưu và tạo thẻ tiếp', chosen: 'Đang chọn',
+    frontPlaceholder: 'Câu hỏi hoặc từ cần nhớ', backPlaceholder: 'Đáp án',
+    skins: { plain: 'Trơn', grid: 'Giấy ô ly', peach: 'Đào', mint: 'Bạc hà', dots: 'Chấm bi' },
+  },
+  stats: {
+    title: 'Thống kê', week: '7 ngày qua', month: '30 ngày qua', year: '12 tuần qua', reviewed: 'thẻ đã ôn',
+    up: 'Tăng {n}% so với kỳ trước', down: 'Giảm {n}% so với kỳ trước', same: 'Bằng kỳ trước',
+    range: { week: 'Tuần', month: 'Tháng', year: 'Năm' }, heat: 'Mức độ học', less: 'Ít', more: 'Nhiều',
+    recall: 'Tỉ lệ nhớ theo bộ thẻ', badges: 'Huy hiệu', badgeCount: '{n} trên {m}',
+    streak7: '7 ngày liền', cards100: '100 thẻ', owl: 'Cú đêm', tipCards: '{n} thẻ',
+  },
+  settings: {
+    title: 'Cài đặt', mascot: 'Linh vật của bạn', rename: 'Đổi tên', appearance: 'Giao diện', color: 'Màu chủ đạo',
+    mode: 'Chế độ', light: 'Sáng', dark: 'Tối', auto: 'Tự động', study: 'Học tập', language: 'Ngôn ngữ',
+    newPerDay: 'Thẻ mới mỗi ngày', goal: 'Mục tiêu mỗi ngày', data: 'Dữ liệu', export: 'Xuất bản sao lưu',
+    import: 'Nhập bản sao lưu', imported: 'Đã nhập dữ liệu', footer: 'Flashkats {v} · Miễn phí, không quảng cáo',
+    local: 'Dữ liệu lưu trên máy này', themes: { cam: 'Mèo cam', lavender: 'Oải hương', mint: 'Bạc hà', peach: 'Hồng đào', sky: 'Xanh trời', butter: 'Vàng bơ' },
+    badFile: 'File không đúng định dạng',
+    sync: 'Đồng bộ Google Drive', clientId: 'Google Client ID', syncNow: 'Đồng bộ ngay', syncing: 'Đang đồng bộ...',
+    synced: 'Đã đồng bộ', syncFail: 'Đồng bộ không thành công', lastSync: 'Lần cuối: {time}', never: 'Chưa đồng bộ', syncHint: 'Dán Client ID tạo trong Google Cloud (xem README).',
+  },
+  desktop: { quick: 'Tìm nhanh', decks: 'Bộ thẻ', hints: 'Space lật thẻ · 1 đến 4 chấm điểm · Ctrl Enter lưu' },
+}
+
+export type Dict = typeof vi

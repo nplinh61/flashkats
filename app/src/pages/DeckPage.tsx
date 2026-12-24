@@ -1,0 +1,136 @@
+import { useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Icon } from '../components/Icon'
+import { deleteDeck, updateDeck } from '../db/decks'
+import { importCsv } from '../db/cards'
+import { useOverview } from '../db/queries'
+import { isNew } from '../db/study'
+import { KNOWN_INTERVAL, masteryOf } from '../db/stats'
+import type { Card } from '../db/types'
+import { daysUntil, endOfDay } from '../lib/time'
+import { useT } from '../lib/useT'
+
+type Status = 'new' | 'learning' | 'known'
+const STATUS_TINT: Record<Status, string> = { new: 'sky', learning: 'butter', known: 'mint' }
+const statusOf = (c: Card): Status => (isNew(c) ? 'new' : c.interval >= KNOWN_INTERVAL ? 'known' : 'learning')
+
+export function DeckPage() {
+  const { t, f } = useT()
+  const { id = '' } = useParams()
+  const navigate = useNavigate()
+  const data = useOverview()
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const [note, setNote] = useState('')
+  if (!data) return null
+
+  const deck = data.decks.find((d) => d.id === id)
+  if (!deck) return <div className="page"><Link to="/library" className="link">{t.common.back}</Link></div>
+
+  const cards = data.cards.filter((c) => c.deckId === id)
+  const end = endOfDay(Date.now())
+  const due = cards.filter((c) => !isNew(c) && c.due <= end).length
+  const known = cards.filter((c) => c.interval >= KNOWN_INTERVAL).length
+  const mastery = masteryOf(cards)
+  const folder = data.folders.find((fo) => fo.id === deck.folderId)
+  const q = query.trim().toLowerCase()
+  const shown = cards.filter((c) => c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q)).sort((a, b) => b.createdAt - a.createdAt)
+  const examDays = deck.examDate === null ? null : daysUntil(deck.examDate, Date.now())
+
+  async function onImport(file: File | undefined) {
+    if (!file) return
+    const n = await importCsv(id, await file.text())
+    setNote(f(t.deck.imported, { n }))
+    setTimeout(() => setNote(''), 2500)
+  }
+
+  async function onDelete() {
+    if (!confirm(t.common.confirmDelete)) return
+    await deleteDeck(id)
+    navigate('/library')
+  }
+
+  async function onRename() {
+    const name = prompt(t.library.deckName, deck!.name)
+    if (name?.trim()) await updateDeck(id, { name: name.trim() })
+  }
+
+  return (
+    <div className="page">
+      <div className="top">
+        <Link to="/library" className="ibtn" aria-label={t.common.back}><Icon name="back" /></Link>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button className="ibtn" aria-label={deck.pinned ? t.deck.unpin : t.deck.pin} onClick={() => updateDeck(id, { pinned: !deck.pinned })}><Icon name="pin" /></button>
+          <button className="ibtn" aria-label={t.deck.rename} onClick={onRename}><Icon name="edit" /></button>
+          <button className="ibtn" aria-label={t.deck.deleteDeck} onClick={onDelete}><Icon name="trash" /></button>
+        </div>
+      </div>
+
+      <header style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <span className={`ico ${deck.tint}`} style={{ width: 72, height: 72, borderRadius: 22, fontSize: 28 }}>{deck.glyph}</span>
+        <div>
+          {folder && <div className="fn">{folder.name}</div>}
+          <h1 className="t2" style={{ fontSize: 28 }}>{deck.name}</h1>
+        </div>
+      </header>
+
+      <div className="card trio s">
+        <div><b className="num">{cards.length}</b><span className="fn">{t.deck.cardsCount}</span></div>
+        <div><b className="num">{due}</b><span className="fn">{t.deck.dueCount}</span></div>
+        <div><b className="num">{examDays !== null && examDays >= 0 ? examDays : '–'}</b><span className="fn">{t.deck.examIn}</span></div>
+      </div>
+
+      <div className="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="top"><span className="hl">{f(t.deck.learned, { k: known, n: cards.length })}</span><b className="num">{mastery}%</b></div>
+        <div className="bar"><i style={{ width: `${mastery}%`, background: 'var(--mint-fg)' }} /></div>
+      </div>
+
+      <Link to={`/study?deck=${id}`} className="btn btn-p" aria-disabled={cards.length === 0}>
+        {due > 0 ? f(t.deck.studyDue, { n: due }) : t.deck.studyNone}
+      </Link>
+
+      <section className="sec">
+        <div className="sec-h"><h2>{t.deck.otherModes}</h2></div>
+        <div className="list">
+          {([['modeQuiz', 'sky', '?'], ['modeType', 'lilac', 'Aa'], ['modeMatch', 'mint', '⇄'], ['modeExam', 'rose', '✓']] as const).map(([key, tint, g]) => (
+            <div className="row" key={key} aria-disabled="true" style={{ opacity: 0.6 }}>
+              <span className={`ico ${tint}`}>{g}</span>
+              <span className="grow">
+                <span className="ttl" style={{ display: 'block' }}>{t.deck[key]}</span>
+                <span className="meta">{key === 'modeType' ? t.deck.modeTypeHint : t.deck.soon}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h">
+          <h2>{t.deck.cardsTitle}</h2>
+          <span style={{ display: 'flex', gap: 16 }}>
+            <button className="link" style={{ background: 'none', border: 0 }} onClick={() => fileRef.current?.click()}>{t.deck.importCsv}</button>
+            <Link to={`/editor?deck=${id}`} className="link">{t.deck.addCard}</Link>
+          </span>
+        </div>
+        <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,text/csv" hidden onChange={(e) => { onImport(e.target.files?.[0]); e.target.value = '' }} />
+        {cards.length > 6 && (
+          <label className="field"><Icon name="search" small /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.deck.searchCards} aria-label={t.deck.searchCards} /></label>
+        )}
+        {cards.length === 0 ? <p className="sub" style={{ textAlign: 'center' }}>{t.deck.emptyCards}</p> : (
+          <div className="list plain">
+            {shown.map((c) => (
+              <Link key={c.id} to={`/editor?card=${c.id}`} className="row">
+                <span className="grow">
+                  <span className="ttl" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.front}</span>
+                  <span className="meta" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.back}</span>
+                </span>
+                <span className={`st ${STATUS_TINT[statusOf(c)]}`}>{t.deck.status[statusOf(c)]}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+      {note && <div className="toast" role="status">{note}</div>}
+    </div>
+  )
+}

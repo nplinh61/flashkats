@@ -1,0 +1,52 @@
+import type { Rating, SrsState } from '../srs/types'
+
+export type Tint = 'mint' | 'lilac' | 'sky' | 'rose' | 'butter' | 'peach'
+export type CardSkin = 'plain' | 'grid' | 'peach' | 'mint' | 'dots'
+
+export interface Folder {
+  id: string
+  name: string
+  createdAt: number
+  updatedAt: number
+}
+
+export interface Deck {
+  id: string
+  name: string
+  glyph: string
+  tint: Tint
+  folderId: string | null
+  pinned: boolean
+  /** Exam date as milliseconds since epoch */
+  examDate: number | null
+  createdAt: number
+  updatedAt: number
+}
+
+export interface Card extends SrsState {
+  id: string
+  deckId: string
+  front: string
+  back: string
+  tags: string[]
+  skin: CardSkin
+  /** Day the card was first studied, null while it is still new */
+  introducedAt: number | null
+  createdAt: number
+  updatedAt: number
+}
+
+export interface ReviewLog {
+  id: string
+  cardId: string
+  deckId: string
+  at: number
+  rating: Rating
+}
+
+/** Marks a deleted row so that sync can remove it on the other device. */
+export interface Tombstone {
+  id: string
+  table: 'folders' | 'decks' | 'cards'
+  deletedAt: number
+}
