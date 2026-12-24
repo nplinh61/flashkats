@@ -20,7 +20,7 @@ Một ứng dụng flashcard cho phép người dùng **tự tạo và tự tran
 | Q4 | Chi phí | **Miễn phí hoàn toàn**: không phí hosting, không phí Apple, không dịch vụ trả phí, không tài nguyên có bản quyền trả phí |
 | Q5 | Người dùng | Trước tiên chỉ một người dùng (chủ app), nhưng kiến trúc phải mở rộng được (mục 7) |
 | Q6 | Nội dung học | Chủ yếu các môn đại học, kèm ngoại ngữ |
-| Q7 | Linh vật | Mèo cam, bộ hình gốc nằm trong `assets/mascot/` |
+| Q7 | Linh vật | Mèo cam vằn tên **Cami**, bộ hình gốc nằm trong `assets/mascot/` |
 | Q8 | Bảng màu | Tông pastel là chính; người dùng **đổi được** theme và tự chọn màu |
 | Q9 | Đồng bộ | iPhone và máy tính phải đồng bộ với nhau, nên đưa lên giai đoạn 2 (mục 7.3) |
 
@@ -43,9 +43,10 @@ Một ứng dụng flashcard cho phép người dùng **tự tạo và tự tran
 
 | Yếu tố | Mô tả |
 |---|---|
-| Ngoại hình | Mèo cam mũm mĩm, má tròn, ba sọc trên trán, bụng và mõm màu kem, đuôi to có sọc. Nét viền nâu, vẽ dạng vector (SVG) nên phóng to không vỡ. Bản vẽ gốc: `assets/mascot/`, xem nhanh bằng `assets/mascot/preview.html`. |
-| Tên gợi ý | Quýt (VI), Tangerine / "Tangy" (EN), Mandarine (DE). Người dùng có thể tự đặt tên. |
-| Trạng thái cảm xúc | Vui (khi bắt đầu học), cổ vũ (đang học), ăn mừng (xong phiên), an ủi (khi sai nhiều), ngủ cuộn tròn (khi lâu không học), ôm sách (màn hình chờ). |
+| Ngoại hình | Mèo con cam vằn lông xù, mắt to màu nâu, đeo vòng cổ đỏ có chuông vàng. Phong cách vẽ tay mềm mại. |
+| Tệp hình | Ảnh PNG nền trong suốt trong `assets/mascot/` (cạnh dài nhất 640 px). Ảnh gốc ở `assets/mascot/source/`. Cắt và tách nền lại bằng `node tools/cut-mascot.js` (cần `npm install jpeg-js pngjs`, xem đầu tệp). Bộ SVG cũ để ở `assets/mascot/old-svg/`. |
+| Tên | **Cami**, giữ nguyên ở cả 3 ngôn ngữ. Người dùng có thể đổi tên (A6). |
+| Trạng thái cảm xúc | `kat-main`: ngồi cười (trang chủ, logo). `kat-cheer`: giơ chân vẫy (đang học, xong phiên). `kat-happy`: chơi chuột đồ chơi (huy hiệu, màn hình trống). `kat-surprise`: ngạc nhiên (khi trả lời sai, có lỗi). `kat-comfort`: nằm ngủ ngon (an ủi khi sai nhiều). `kat-sleep`: ôm gối cá (lâu không học, huy hiệu chưa mở). |
 | Nơi xuất hiện | Trang chủ, màn hình kết quả, thông báo nhắc học, màn hình trống (chưa có thẻ), màn hình lỗi. |
 | Lời thoại | Ngắn, dễ thương, có bản dịch đủ 3 ngôn ngữ. Ví dụ: "Meo! Hôm nay ôn 12 thẻ thôi nè." |
 
@@ -359,6 +360,5 @@ Nhiều người dùng, chia sẻ bộ thẻ qua link (mục 7.3).
 
 ## 11. Câu hỏi còn mở
 
-1. Mèo cam trong `assets/mascot/` đã đúng ý chưa? Cần sửa dáng, màu hay nét nào?
-2. Tên mặc định của mèo: Quýt, hay tên khác?
-3. Bắt đầu làm gì tiếp: wireframe các màn hình, hay chốt bộ theme màu?
+1. Đã chốt Cami theo bộ hình vẽ tay mới (6 tư thế). Còn thiếu tư thế "ăn mừng" và "ôm sách", tạm dùng `kat-cheer` và `kat-happy` thay thế.
+2. Wireframe 9 màn hình đã có (https://claude.ai/artifact/L4tJB6Ug6JZW8fGvLYi3dh). Cần góp ý trước khi code.
