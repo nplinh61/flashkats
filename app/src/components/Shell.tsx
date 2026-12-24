@@ -5,6 +5,7 @@ import { endOfDay } from '../lib/time'
 import { isNew } from '../db/study'
 import { Cami } from './Cami'
 import { Icon, type IconName } from './Icon'
+import { PomodoroToast } from './Pomodoro'
 
 const TABS: { to: string; key: 'home' | 'library' | 'stats' | 'settings'; icon: IconName }[] = [
   { to: '/', key: 'home', icon: 'home' },
@@ -69,6 +70,7 @@ export function Shell() {
       <Sidebar />
       <main><Outlet /></main>
       <TabBar />
+      <PomodoroToast />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import type { Lang } from '../i18n'
 import type { Rating, SrsState } from '../srs/types'
 
 export type Tint = 'mint' | 'lilac' | 'sky' | 'rose' | 'butter' | 'peach'
@@ -19,6 +20,9 @@ export interface Deck {
   pinned: boolean
   /** Exam date as milliseconds since epoch */
   examDate: number | null
+  /** Language used to read the front or back aloud. Missing or null means off. */
+  speakFront?: Lang | null
+  speakBack?: Lang | null
   createdAt: number
   updatedAt: number
 }

@@ -62,6 +62,18 @@ export const vi = {
     sync: 'Đồng bộ Google Drive', clientId: 'Google Client ID', syncNow: 'Đồng bộ ngay', syncing: 'Đang đồng bộ...',
     synced: 'Đã đồng bộ', syncFail: 'Đồng bộ không thành công', lastSync: 'Lần cuối: {time}', never: 'Chưa đồng bộ', syncHint: 'Dán Client ID tạo trong Google Cloud (xem README).',
   },
+  extras: {
+    reward: { title: 'Đạt mục tiêu hôm nay!', body: 'Bạn đã ôn đủ {n} thẻ. Cami tự hào về bạn.', milestone: 'Chuỗi {n} ngày liên tiếp! Tuyệt vời.' },
+    rough: 'Hôm nay hơi khó, không sao đâu. Ôn lại các thẻ khó nhé.',
+    leech: { badge: 'Hay quên', filter: 'Hay quên ({n})', all: 'Tất cả', hint: 'Thẻ này đã bị quên nhiều lần. Thử viết ngắn hơn, tách thành 2 thẻ hoặc thêm ví dụ.' },
+    speech: { read: 'Đọc to', front: 'Đọc mặt trước', back: 'Đọc mặt sau', off: 'Tắt', auto: 'Tự đọc khi lật thẻ' },
+    pomo: { title: 'Pomodoro', focus: 'Tập trung', break: 'Nghỉ ngơi', start: 'Bắt đầu', pause: 'Tạm dừng', reset: 'Đặt lại', focusDone: 'Hết giờ tập trung! Nghỉ 5 phút nhé.', breakDone: 'Nghỉ xong rồi, học tiếp nào!', close: 'Đóng' },
+    mood: {
+      late: 'Khuya rồi, ngủ sớm để nhớ lâu hơn nhé.', away: 'Lâu quá không gặp! Mình ôn vài thẻ nhẹ nhàng thôi.',
+      goal: 'Bạn đạt mục tiêu rồi, giỏi quá!', streak: 'Chuỗi {n} ngày đang chờ bạn giữ lửa.', due: 'Meo! Hôm nay mình ôn cùng nhau nhé.', done: 'Giỏi quá, hôm nay xong rồi!',
+    },
+    settings: { celebrate: 'Hiệu ứng khi đạt mục tiêu' },
+  },
   desktop: { quick: 'Tìm nhanh', decks: 'Bộ thẻ', hints: 'Space lật thẻ · 1 đến 4 chấm điểm · Ctrl Enter lưu' },
 }
 

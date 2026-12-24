@@ -5,6 +5,7 @@ import { db } from '../db/db'
 import { useOverview } from '../db/queries'
 import type { CardSkin } from '../db/types'
 import { SKIN_BG, SKIN_ORDER, SKIN_SIZE } from '../lib/skins'
+import { isLeech } from '../lib/leech'
 import { useT } from '../lib/useT'
 
 type Side = 'front' | 'back'
@@ -22,12 +23,13 @@ export function Editor() {
   const [skin, setSkin] = useState<CardSkin>('plain')
   const [side, setSide] = useState<Side>('front')
   const [tagDraft, setTagDraft] = useState('')
+  const [leech, setLeech] = useState(false)
 
   useEffect(() => {
     if (!cardId) return
     db.cards.get(cardId).then((c) => {
       if (!c) return
-      setDeckId(c.deckId); setFront(c.front); setBack(c.back); setTags(c.tags); setSkin(c.skin)
+      setDeckId(c.deckId); setFront(c.front); setBack(c.back); setTags(c.tags); setSkin(c.skin); setLeech(isLeech(c))
     })
   }, [cardId])
 
@@ -100,6 +102,8 @@ export function Editor() {
         <textarea autoFocus value={value} onChange={(e) => setValue(e.target.value)} aria-label={t.editor[side]}
           placeholder={side === 'front' ? t.editor.frontPlaceholder : t.editor.backPlaceholder} />
       </div>
+
+      {leech && <p className="st rose" style={{ height: 'auto', padding: '8px 12px', lineHeight: 1.4 }}>{t.extras.leech.hint}</p>}
 
       <section className="sec">
         <div className="sec-h"><h2 style={{ fontSize: 17 }}>{t.editor.skin}</h2><span className="fn">{t.editor.chosen}: {t.editor.skins[skin]}</span></div>

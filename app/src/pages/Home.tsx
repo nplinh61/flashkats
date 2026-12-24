@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Cami } from '../components/Cami'
 import { Icon } from '../components/Icon'
+import { PomodoroCard } from '../components/Pomodoro'
 import { useOverview } from '../db/queries'
 import { isNew } from '../db/study'
 import { masteryOf, reviewsPerDay, streakOf } from '../db/stats'
 import { greeting, longDate } from '../lib/format'
+import { moodOf } from '../lib/mood'
 import { useSettings } from '../lib/settings'
 import { daysUntil, endOfDay, startOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
@@ -26,6 +28,11 @@ export function Home() {
   const dueTotal = data.cards.filter((c) => !isNew(c) && c.due <= end).length + newAvailable
   const doneToday = data.logs.filter((l) => l.at >= startOfDay(now)).length
   const streak = streakOf(reviewsPerDay(data.logs), now)
+  const lastAt = data.logs.reduce((max, l) => Math.max(max, l.at), 0)
+  const mood = moodOf({
+    hour: new Date(now).getHours(), streak, dueTotal, doneToday, dailyGoal,
+    daysAway: lastAt === 0 ? null : daysUntil(startOfDay(now), startOfDay(lastAt)),
+  })
   const dueDecks = data.decks.map((d) => ({ deck: d, due: dueOf(d.id) })).filter((x) => x.due > 0)
   const exam = data.decks
     .filter((d) => d.examDate !== null && daysUntil(d.examDate, now) >= 0)
@@ -50,7 +57,7 @@ export function Home() {
         </div>
       ) : (
         <section className="hero">
-          <div className="bubble">{dueTotal > 0 ? t.home.bubbleDue : t.home.bubbleDone}</div>
+          <div className="bubble">{f(t.extras.mood[mood.key], { n: streak })}</div>
           {dueTotal > 0 ? (
             <>
               <span className="fn" style={{ color: 'var(--primary-ink)' }}>{t.home.dueToday}</span>
@@ -69,7 +76,7 @@ export function Home() {
               <span className="sub" style={{ maxWidth: 150, marginTop: 8 }}>{t.home.allDoneHint}</span>
             </>
           )}
-          <Cami pose={dueTotal > 0 ? 'main' : 'sleep'} alt="Cami" />
+          <Cami pose={mood.pose} alt="Cami" />
         </section>
       )}
 
@@ -82,6 +89,8 @@ export function Home() {
           <div className="bar"><i style={{ width: `${Math.min(100, (doneToday / dailyGoal) * 100)}%` }} /></div>
         </div>
       )}
+
+      {!empty && <PomodoroCard />}
 
       {dueDecks.length > 0 && (
         <section className="sec">

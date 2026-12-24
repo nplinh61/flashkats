@@ -64,5 +64,17 @@ export const de: Dict = {
     sync: 'Google Drive Sync', clientId: 'Google Client ID', syncNow: 'Jetzt synchronisieren', syncing: 'Synchronisiere...',
     synced: 'Synchronisiert', syncFail: 'Synchronisierung fehlgeschlagen', lastSync: 'Zuletzt: {time}', never: 'Noch nicht synchronisiert', syncHint: 'Client ID aus Google Cloud einfügen (siehe README).',
   },
+  extras: {
+    reward: { title: 'Tagesziel erreicht!', body: 'Du hast {n} Karten wiederholt. Cami ist stolz auf dich.', milestone: '{n} Tage in Folge! Wunderbar.' },
+    rough: 'Heute war es etwas schwer, das ist okay. Wiederhole die schwierigen Karten noch einmal.',
+    leech: { badge: 'Oft vergessen', filter: 'Oft vergessen ({n})', all: 'Alle', hint: 'Diese Karte hast du oft vergessen. Formuliere sie kürzer, teile sie in zwei oder füge ein Beispiel hinzu.' },
+    speech: { read: 'Vorlesen', front: 'Vorderseite vorlesen', back: 'Rückseite vorlesen', off: 'Aus', auto: 'Beim Umdrehen vorlesen' },
+    pomo: { title: 'Pomodoro', focus: 'Fokus', break: 'Pause', start: 'Start', pause: 'Pause', reset: 'Zurücksetzen', focusDone: 'Fokuszeit vorbei! Mach 5 Minuten Pause.', breakDone: 'Pause vorbei, weiter lernen!', close: 'Schließen' },
+    mood: {
+      late: 'Es ist spät. Schlaf gut, dann merkst du dir mehr.', away: 'Lange nicht gesehen! Heute nur ein paar leichte Karten.',
+      goal: 'Du hast dein Ziel erreicht, super!', streak: 'Deine {n} Tage Serie wartet auf dich.', due: 'Miau! Heute lernen wir zusammen.', done: 'Super, heute bist du fertig!',
+    },
+    settings: { celebrate: 'Effekt bei erreichtem Ziel' },
+  },
   desktop: { quick: 'Schnellsuche', decks: 'Decks', hints: 'Leertaste umdrehen · 1 bis 4 bewerten · Strg Enter speichern' },
 }

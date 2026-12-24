@@ -12,6 +12,10 @@ export interface Settings {
   mascotName: string
   googleClientId: string
   lastSync: number | null
+  celebrate: boolean
+  autoSpeak: boolean
+  /** Day key of the last goal celebration, so it shows once per day. */
+  goalDay: number | null
 }
 
 export interface ThemeColors {
@@ -39,6 +43,7 @@ function detectLang(): Lang {
 
 const defaults = (): Settings => ({
   lang: detectLang(), theme: 'cam', mode: 'auto', newPerDay: 20, dailyGoal: 20, mascotName: 'Cami', googleClientId: '', lastSync: null,
+  celebrate: true, autoSpeak: false, goalDay: null,
 })
 
 function load(): Settings {

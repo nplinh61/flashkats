@@ -1,4 +1,5 @@
 import { db } from './db'
+import type { Lang } from '../i18n'
 import type { Deck, Folder, Tint } from './types'
 import { newId } from '../lib/id'
 import { markDeleted } from './tombstones'
@@ -9,6 +10,8 @@ export interface NewDeck {
   tint?: Tint
   folderId?: string | null
   examDate?: number | null
+  speakFront?: Lang | null
+  speakBack?: Lang | null
 }
 
 const TINTS: Tint[] = ['mint', 'lilac', 'sky', 'rose', 'butter', 'peach']
@@ -31,6 +34,8 @@ export async function createDeck(input: NewDeck): Promise<Deck> {
     folderId: input.folderId ?? null,
     pinned: false,
     examDate: input.examDate ?? null,
+    speakFront: input.speakFront ?? null,
+    speakBack: input.speakBack ?? null,
     createdAt: now,
     updatedAt: now,
   }

@@ -8,6 +8,7 @@ import { useOverview } from '../db/queries'
 import { isNew } from '../db/study'
 import { KNOWN_INTERVAL, masteryOf } from '../db/stats'
 import type { Card } from '../db/types'
+import { isLeech } from '../lib/leech'
 import { daysUntil, endOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
 
@@ -24,6 +25,7 @@ export function DeckPage() {
   const [query, setQuery] = useState('')
   const [note, setNote] = useState('')
   const [editing, setEditing] = useState(false)
+  const [onlyLeech, setOnlyLeech] = useState(false)
   if (!data) return null
 
   const deck = data.decks.find((d) => d.id === id)
@@ -34,9 +36,10 @@ export function DeckPage() {
   const due = cards.filter((c) => !isNew(c) && c.due <= end).length
   const known = cards.filter((c) => c.interval >= KNOWN_INTERVAL).length
   const mastery = masteryOf(cards)
+  const leeches = cards.filter(isLeech).length
   const folder = data.folders.find((fo) => fo.id === deck.folderId)
   const q = query.trim().toLowerCase()
-  const shown = cards.filter((c) => c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q)).sort((a, b) => b.createdAt - a.createdAt)
+  const shown = cards.filter((c) => c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q)).filter((c) => !onlyLeech || isLeech(c)).sort((a, b) => b.createdAt - a.createdAt)
   const examDays = deck.examDate === null ? null : daysUntil(deck.examDate, Date.now())
 
   async function onImport(file: File | undefined) {
@@ -115,6 +118,12 @@ export function DeckPage() {
         {cards.length > 6 && (
           <label className="field"><Icon name="search" small /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.deck.searchCards} aria-label={t.deck.searchCards} /></label>
         )}
+        {leeches > 0 && (
+          <div className="chips" style={{ margin: 0, padding: 0 }}>
+            <button className={`chip ${onlyLeech ? '' : 'on'}`} onClick={() => setOnlyLeech(false)}>{t.extras.leech.all}</button>
+            <button className={`chip ${onlyLeech ? 'on' : ''}`} onClick={() => setOnlyLeech(true)}>{f(t.extras.leech.filter, { n: leeches })}</button>
+          </div>
+        )}
         {cards.length === 0 ? <p className="sub" style={{ textAlign: 'center' }}>{t.deck.emptyCards}</p> : (
           <div className="list plain">
             {shown.map((c) => (
@@ -123,6 +132,7 @@ export function DeckPage() {
                   <span className="ttl" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.front}</span>
                   <span className="meta" style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.back}</span>
                 </span>
+                {isLeech(c) && <span className="st rose">{t.extras.leech.badge}</span>}
                 <span className={`st ${STATUS_TINT[statusOf(c)]}`}>{t.deck.status[statusOf(c)]}</span>
               </Link>
             ))}

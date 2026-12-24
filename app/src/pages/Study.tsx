@@ -1,31 +1,41 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Cami } from '../components/Cami'
+import { Confetti } from '../components/Confetti'
 import { Icon } from '../components/Icon'
+import { PomodoroChip } from '../components/Pomodoro'
 import { db } from '../db/db'
 import { buildPracticeQueue, buildQueue, review } from '../db/study'
 import { daysAgo, reviewsPerDay, streakOf } from '../db/stats'
-import type { Card } from '../db/types'
+import type { Card, Deck } from '../db/types'
 import type { Rating } from '../srs/types'
 import { SKIN_BG, SKIN_SIZE } from '../lib/skins'
-import { getSettings } from '../lib/settings'
+import { getSettings, updateSettings, useSettings } from '../lib/settings'
+import { isLeech } from '../lib/leech'
+import { milestoneOf, resultPose } from '../lib/mood'
+import { hasVoice, speak, speechSupported, stopSpeaking } from '../lib/speech'
+import { dayKey, startOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
 
 const RATE_STYLE: Record<Rating, string> = { 0: 'rose', 1: 'butter', 2: 'mint', 3: 'sky' }
 const RATINGS: Rating[] = [0, 1, 2, 3]
 
-interface Summary { total: number; ok: number; hard: Card[]; streak: number }
+interface Summary { total: number; ok: number; hard: Card[]; streak: number; goalReached: boolean; goal: number }
 
 function Result({ summary, onAgain }: { summary: Summary; onAgain: () => void }) {
   const { t, f } = useT()
   const pct = summary.total === 0 ? 0 : Math.round((summary.ok / summary.total) * 100)
+  const milestone = milestoneOf(summary.streak)
   return (
     <div className="page solo">
       <div className="top"><Link to="/" className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close}><Icon name="close" /></Link></div>
-      <div className="stage"><div className="glow" /><Cami pose="cheer" alt="Cami" /></div>
+      {summary.goalReached && <Confetti />}
+      <div className="stage"><div className="glow" /><Cami pose={resultPose(pct, summary.total)} alt="Cami" /></div>
       <div style={{ textAlign: 'center' }}>
-        <h1 className="t2" style={{ fontSize: 28 }}>{t.study.resultTitle}</h1>
+        <h1 className="t2" style={{ fontSize: 28 }}>{summary.goalReached ? t.extras.reward.title : t.study.resultTitle}</h1>
         <p className="sub" style={{ marginTop: 6 }}>{f(t.study.resultBody, { ok: summary.ok, total: summary.total })}</p>
+        {summary.goalReached && <p className="celebrate" style={{ marginTop: 8 }}>{milestone ? f(t.extras.reward.milestone, { n: milestone }) : f(t.extras.reward.body, { n: summary.goal })}</p>}
+        {!summary.goalReached && resultPose(pct, summary.total) === 'comfort' && <p className="sub" style={{ marginTop: 8 }}>{t.extras.rough}</p>}
       </div>
       <div className="card trio">
         <div><b className="num">{summary.total}</b><span className="fn">{t.study.reviewed}</span></div>
@@ -43,6 +53,7 @@ function Result({ summary, onAgain }: { summary: Summary; onAgain: () => void })
 export function Study() {
   const { t, f } = useT()
   const navigate = useNavigate()
+  const settings = useSettings()
   const [params] = useSearchParams()
   const deckId = params.get('deck') ?? undefined
   const practice = params.get('practice') === '1'
@@ -64,12 +75,31 @@ export function Study() {
   }, [deckId, practice])
 
   const card = queue?.[index]
-  const deck = useDeckName(card?.deckId)
+  const deckData = useDeck(card?.deckId)
+  const deck = deckData?.name ?? ''
+  const speakLang = card ? ((flipped ? deckData?.speakBack : deckData?.speakFront) ?? null) : null
+  const canSpeak = speakLang !== null && speechSupported() && hasVoice(speakLang)
+  const readCard = useCallback(() => {
+    if (card && speakLang) speak(flipped ? card.back : card.front, speakLang)
+  }, [card, flipped, speakLang])
+
+  useEffect(() => {
+    if (settings.autoSpeak && canSpeak) readCard()
+    return stopSpeaking
+    // Read once per card side, not on every settings change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [card?.id, flipped, deckData?.id])
 
   const finish = useCallback(async () => {
     const logs = await db.logs.where('at').aboveOrEqual(daysAgo(400)).toArray()
-    setSummary({ ...stats, hard: [...hardRef.current.values()], streak: streakOf(reviewsPerDay(logs)) })
-  }, [stats])
+    const now = Date.now()
+    const today = logs.filter((l) => l.at >= startOfDay(now)).length
+    const { dailyGoal, celebrate, goalDay } = getSettings()
+    // Extra practice writes no logs, so it never counts toward the goal.
+    const goalReached = !practice && celebrate && today >= dailyGoal && goalDay !== dayKey(now)
+    if (goalReached) updateSettings({ goalDay: dayKey(now) })
+    setSummary({ ...stats, hard: [...hardRef.current.values()], streak: streakOf(reviewsPerDay(logs)), goalReached, goal: dailyGoal })
+  }, [stats, practice])
 
   const rate = useCallback(async (rating: Rating) => {
     if (!card || !queue) return
@@ -133,12 +163,14 @@ export function Study() {
       <div className="top">
         <button className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close} onClick={() => navigate(-1)}><Icon name="close" /></button>
         <div className="bar grow"><i style={{ width: `${progress}%` }} /></div>
+        <PomodoroChip />
         <span className="fn num">{Math.min(index + 1, queue.length)}/{queue.length}</span>
       </div>
 
       {card && (
+        <div className="flash-wrap">
         <button className="flash" onClick={() => setFlipped(true)} style={{ background: SKIN_BG[skin], backgroundSize: SKIN_SIZE[skin] }} aria-label={flipped ? card.back : t.study.show}>
-          <Cami pose="cheer" className="cami" />
+          <Cami pose={isLeech(card) ? 'surprise' : 'cheer'} className="cami" />
           {deck && <span className="st peach tag">{practice ? `${t.study.practiceTag} · ${deck}` : deck}</span>}
           {flipped ? (
             <span className="answer">{card.back}</span>
@@ -149,6 +181,10 @@ export function Study() {
             </>
           )}
         </button>
+        {canSpeak && (
+          <button className="ibtn speak" onClick={readCard} data-tip={t.extras.speech.read} aria-label={t.extras.speech.read}><Icon name="speaker" /></button>
+        )}
+        </div>
       )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -169,11 +205,11 @@ export function Study() {
   )
 }
 
-function useDeckName(deckId: string | undefined): string {
-  const [name, setName] = useState('')
+function useDeck(deckId: string | undefined): Deck | undefined {
+  const [deck, setDeck] = useState<Deck>()
   useEffect(() => {
     if (!deckId) return
-    db.decks.get(deckId).then((d) => setName(d?.name ?? ''))
+    db.decks.get(deckId).then(setDeck)
   }, [deckId])
-  return name
+  return deck
 }

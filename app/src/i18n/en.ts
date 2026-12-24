@@ -64,5 +64,17 @@ export const en: Dict = {
     sync: 'Google Drive sync', clientId: 'Google Client ID', syncNow: 'Sync now', syncing: 'Syncing...',
     synced: 'Synced', syncFail: 'Sync failed', lastSync: 'Last: {time}', never: 'Not synced yet', syncHint: 'Paste the Client ID from Google Cloud (see README).',
   },
+  extras: {
+    reward: { title: 'Daily goal reached!', body: 'You reviewed {n} cards. Cami is proud of you.', milestone: '{n} days in a row! Wonderful.' },
+    rough: 'Today was a bit hard, and that is okay. Review the tricky cards again.',
+    leech: { badge: 'Often forgotten', filter: 'Often forgotten ({n})', all: 'All', hint: 'You forgot this card many times. Try a shorter wording, split it in two, or add an example.' },
+    speech: { read: 'Read aloud', front: 'Read front', back: 'Read back', off: 'Off', auto: 'Read when the card flips' },
+    pomo: { title: 'Pomodoro', focus: 'Focus', break: 'Break', start: 'Start', pause: 'Pause', reset: 'Reset', focusDone: 'Focus time is over! Take a 5 minute break.', breakDone: 'Break is over, let us study!', close: 'Close' },
+    mood: {
+      late: 'It is late. Sleep well to remember more.', away: 'Long time no see! Just a few easy cards today.',
+      goal: 'You reached your goal, great job!', streak: 'Your {n} day streak is waiting for you.', due: 'Meow! Let us study together today.', done: 'Well done, all finished today!',
+    },
+    settings: { celebrate: 'Effect when the goal is reached' },
+  },
   desktop: { quick: 'Quick search', decks: 'Decks', hints: 'Space flip · 1 to 4 rate · Ctrl Enter save' },
 }

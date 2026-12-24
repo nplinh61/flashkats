@@ -107,3 +107,19 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 [data-tip]{position:relative}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;z-index:20;pointer-events:none}
 .tip-l[data-tip]:hover::after,.tip-l[data-tip]:focus-visible::after{left:0;right:auto}
+
+/* Confetti, Pomodoro and speaker button */
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.confetti i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{to{top:105%;opacity:.9;translate:30px 0}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.pomo{display:flex;flex-direction:row;align-items:center;gap:12px}
+.pomo>img{width:48px;height:52px;object-fit:contain;flex:none}
+.pomo .clock{display:block;font-size:28px;line-height:1.1}
+.pomo-toast{display:flex;align-items:center;gap:10px;z-index:40}
+.pomo-toast button{background:none;border:0;color:inherit;display:grid;place-items:center}
+.flash-wrap{position:relative;display:flex;flex-direction:column;flex:1}
+.flash-wrap .flash{flex:1}
+.flash-wrap .speak{position:absolute;right:16px;bottom:16px;z-index:2}
+.celebrate{text-align:center;color:var(--primary-ink);font-weight:700}
+.pomo .fn{white-space:nowrap}

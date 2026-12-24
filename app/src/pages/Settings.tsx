@@ -21,6 +21,15 @@ function Stepper({ label, value, onChange, min, max, step }: { label: string; va
   )
 }
 
+function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label className="row" style={{ minHeight: 52 }}>
+      <span className="grow ttl" style={{ fontWeight: 600 }}>{label}</span>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} style={{ width: 22, height: 22, accentColor: 'var(--primary)' }} />
+    </label>
+  )
+}
+
 export function Settings() {
   const { t, f } = useT()
   const s = useSettings()
@@ -98,6 +107,8 @@ export function Settings() {
             </select>
           </label>
           <Stepper label={t.settings.newPerDay} value={s.newPerDay} min={0} max={100} step={5} onChange={(n) => updateSettings({ newPerDay: n })} />
+          <Toggle label={t.extras.settings.celebrate} checked={s.celebrate} onChange={(v) => updateSettings({ celebrate: v })} />
+          <Toggle label={t.extras.speech.auto} checked={s.autoSpeak} onChange={(v) => updateSettings({ autoSpeak: v })} />
           <Stepper label={t.settings.goal} value={s.dailyGoal} min={5} max={200} step={5} onChange={(n) => updateSettings({ dailyGoal: n })} />
         </div>
       </section>
