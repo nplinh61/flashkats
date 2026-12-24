@@ -53,7 +53,7 @@ export const de: Dict = {
   },
   settings: {
     title: 'Einstellungen', mascot: 'Dein Maskottchen', rename: 'Umbenennen', appearance: 'Darstellung', color: 'Akzentfarbe',
-    mode: 'Modus', light: 'Hell', dark: 'Dunkel', auto: 'Automatisch', study: 'Lernen', language: 'Sprache',
+    mode: 'Modus', light: 'Hell', dark: 'Dunkel', auto: 'Auto', study: 'Lernen', language: 'Sprache',
     newPerDay: 'Neue Karten pro Tag', goal: 'Tagesziel', data: 'Daten', export: 'Backup exportieren',
     import: 'Backup importieren', imported: 'Daten importiert', footer: 'Flashkats {v} · Kostenlos, ohne Werbung',
     local: 'Daten liegen auf diesem Gerät', themes: { cam: 'Orange Katze', lavender: 'Lavendel', mint: 'Minze', peach: 'Pfirsichrosa', sky: 'Himmelblau', butter: 'Butter' },
