@@ -3,6 +3,7 @@ import type { Card, CardSkin } from './types'
 import { newId } from '../lib/id'
 import { sm2 } from '../srs/sm2'
 import { markDeleted } from './tombstones'
+import { deleteImages } from './images'
 
 export interface CardInput {
   deckId: string
@@ -11,6 +12,8 @@ export interface CardInput {
   tags?: string[]
   skin?: CardSkin
   kind?: 'basic' | 'cloze'
+  frontImage?: string
+  backImage?: string
 }
 
 export async function createCard(input: CardInput): Promise<Card> {
@@ -24,6 +27,8 @@ export async function createCard(input: CardInput): Promise<Card> {
     tags: input.tags ?? [],
     skin: input.skin ?? 'plain',
     kind: input.kind ?? 'basic',
+    frontImage: input.frontImage,
+    backImage: input.backImage,
     introducedAt: null,
     createdAt: now,
     updatedAt: now,
@@ -32,12 +37,14 @@ export async function createCard(input: CardInput): Promise<Card> {
   return card
 }
 
-export async function updateCard(id: string, patch: Partial<Pick<Card, 'front' | 'back' | 'tags' | 'skin' | 'deckId' | 'kind'>>): Promise<void> {
+export async function updateCard(id: string, patch: Partial<Pick<Card, 'front' | 'back' | 'tags' | 'skin' | 'deckId' | 'kind' | 'frontImage' | 'backImage'>>): Promise<void> {
   await db.cards.update(id, { ...patch, updatedAt: Date.now() })
 }
 
 export async function deleteCard(id: string): Promise<void> {
-  await db.transaction('rw', db.cards, db.logs, db.tombstones, async () => {
+  await db.transaction('rw', db.cards, db.logs, db.tombstones, db.images, async () => {
+    const card = await db.cards.get(id)
+    await deleteImages([card?.frontImage, card?.backImage])
     await markDeleted('cards', [id])
     await db.logs.where('cardId').equals(id).delete()
     await db.cards.delete(id)

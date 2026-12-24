@@ -4,6 +4,7 @@ import { DeckPage } from './pages/DeckPage'
 import { Editor } from './pages/Editor'
 import { Home } from './pages/Home'
 import { Practice } from './pages/Practice'
+import { Print } from './pages/Print'
 import { Library } from './pages/Library'
 import { Settings } from './pages/Settings'
 import { Stats } from './pages/Stats'
@@ -22,6 +23,7 @@ export function App() {
         </Route>
         <Route path="study" element={<Study />} />
         <Route path="practice" element={<Practice />} />
+        <Route path="print/:id" element={<Print />} />
         <Route path="editor" element={<Editor />} />
       </Routes>
     </HashRouter>

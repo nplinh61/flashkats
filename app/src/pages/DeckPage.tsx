@@ -5,6 +5,7 @@ import { PasteSheet } from '../components/PasteSheet'
 import { Icon } from '../components/Icon'
 import { deleteDeck, updateDeck } from '../db/decks'
 import { importCsv } from '../db/cards'
+import { exportDeck } from '../db/share'
 import { useOverview } from '../db/queries'
 import { isNew } from '../db/study'
 import { KNOWN_INTERVAL, masteryOf } from '../db/stats'
@@ -96,6 +97,11 @@ export function DeckPage() {
         <Link to={`/editor?deck=${id}`} className="btn btn-s" style={{ flex: 1 }}><Icon name="plus" small />{t.deck.addCard}</Link>
         <button className="btn btn-s" style={{ flex: 1 }} onClick={() => setPasting(true)}>{t.modes.paste.button}</button>
         <button className="btn btn-s" style={{ flex: 1 }} onClick={() => fileRef.current?.click()}>{t.deck.importCsv}</button>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8 }}>
+        <button className="btn btn-s" style={{ flex: 1 }} disabled={cards.length === 0} onClick={() => void exportDeck(deck)}>{t.more.share.share}</button>
+        <Link to={`/print/${id}`} className="btn btn-s" style={{ flex: 1 }} aria-disabled={cards.length === 0}>{t.more.share.print}</Link>
       </div>
 
       <section className="sec">

@@ -28,11 +28,14 @@ function load(): State {
 let state = load()
 let timer: ReturnType<typeof setInterval> | null = null
 const listeners = new Set<() => void>()
+/** Changes on every tick, so React sees a new snapshot each second. */
+let version = 0
+const notify = (): void => { version++; listeners.forEach((l) => l()) }
 
 function set(next: State): void {
   state = next
   localStorage.setItem(KEY, JSON.stringify(state))
-  listeners.forEach((l) => l())
+  notify()
 }
 
 function complete(): void {
@@ -43,7 +46,7 @@ function complete(): void {
 
 function tick(): void {
   if (state.endsAt !== null && state.endsAt <= Date.now()) complete()
-  else listeners.forEach((l) => l())
+  else notify()
 }
 
 function syncTimer(): void {
@@ -71,10 +74,11 @@ export function resetPomodoro(): void {
 export const dismissPomodoroNotice = (): void => set({ ...state, finished: null })
 
 export function usePomodoro(): State & { left: number; running: boolean } {
-  const s = useSyncExternalStore(
+  useSyncExternalStore(
     (cb) => { listeners.add(cb); return () => listeners.delete(cb) },
-    () => state,
+    () => version,
   )
+  const s = state
   // Resume ticking after a page reload while a phase was running.
   useEffect(() => {
     if (s.endsAt !== null && s.endsAt <= Date.now()) complete()

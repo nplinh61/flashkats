@@ -3,6 +3,7 @@ import type { Lang } from '../i18n'
 import type { Deck, Folder, Tint } from './types'
 import { newId } from '../lib/id'
 import { markDeleted } from './tombstones'
+import { deleteImages } from './images'
 
 export interface NewDeck {
   name: string
@@ -48,7 +49,9 @@ export async function updateDeck(id: string, patch: Partial<Omit<Deck, 'id' | 'c
 }
 
 export async function deleteDeck(id: string): Promise<void> {
-  await db.transaction('rw', db.decks, db.cards, db.logs, db.tombstones, async () => {
+  await db.transaction('rw', db.decks, db.cards, db.logs, db.tombstones, db.images, async () => {
+    const cards = await db.cards.where('deckId').equals(id).toArray()
+    await deleteImages(cards.flatMap((c) => [c.frontImage, c.backImage]))
     const cardIds = await db.cards.where('deckId').equals(id).primaryKeys()
     await markDeleted('cards', cardIds)
     await markDeleted('decks', [id])

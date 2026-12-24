@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { DeckSheet } from '../components/DeckSheet'
 import { useOverview, type Overview } from '../db/queries'
+import { importDeck } from '../db/share'
 import { isNew } from '../db/study'
 import { masteryOf } from '../db/stats'
 import type { Deck } from '../db/types'
@@ -32,7 +33,9 @@ function DeckTile({ deck, data }: { deck: Deck; data: Overview }) {
 }
 
 export function Library() {
-  const { t } = useT()
+  const { t, f } = useT()
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [note, setNote] = useState('')
   const data = useOverview()
   const [params, setParams] = useSearchParams()
   const [query, setQuery] = useState('')
@@ -41,6 +44,17 @@ export function Library() {
 
   const creating = params.get('new') === '1'
   const q = query.trim().toLowerCase()
+  async function onImport(file: File | undefined) {
+    if (!file) return
+    try {
+      const deck = await importDeck(await file.text())
+      setNote(f(t.more.share.imported, { name: deck.name }))
+    } catch {
+      setNote(t.more.share.bad)
+    }
+    setTimeout(() => setNote(''), 3000)
+  }
+
   const shown = data.decks
     .filter((d) => (folder === 'all' ? true : folder === 'pinned' ? d.pinned : d.folderId === folder))
     .filter((d) => d.name.toLowerCase().includes(q))
@@ -50,6 +64,8 @@ export function Library() {
     <div className="page">
       <header className="top">
         <h1 className="lt">{t.library.title}</h1>
+        <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={(e) => { void onImport(e.target.files?.[0]); e.target.value = '' }} />
+        <button className="btn btn-s sm" style={{ marginLeft: 'auto', marginRight: 8 }} onClick={() => fileRef.current?.click()}>{t.more.share.import}</button>
         <button className="btn btn-p" style={{ width: 44, height: 44, padding: 0, borderRadius: 14 }} data-tip={t.library.newDeck} aria-label={t.library.newDeck} onClick={() => setParams({ new: '1' })}>
           <Icon name="plus" />
         </button>
@@ -68,6 +84,7 @@ export function Library() {
       {shown.length === 0 ? <p className="sub" style={{ textAlign: 'center' }}>{t.library.empty}</p> : (
         <div className="grid">{shown.map((d) => <DeckTile key={d.id} deck={d} data={data} />)}</div>
       )}
+      {note && <div className="toast" role="status">{note}</div>}
       {creating && <DeckSheet data={data} onClose={() => setParams({})} />}
     </div>
   )

@@ -4,13 +4,16 @@ import { Cami } from '../components/Cami'
 import { Icon } from '../components/Icon'
 import { MATCH_MIN, MatchGame } from '../components/MatchGame'
 import { RichText } from '../components/RichText'
+import { CardImage } from '../components/CardImage'
+import { db } from '../db/db'
+import { canChallenge, challengeWon, pickChallenge, recordWin } from '../lib/challenge'
 import { buildPracticeQueue } from '../db/study'
 import type { Card } from '../db/types'
 import { matchAnswer } from '../lib/answer'
 import { canQuiz, pickChoices, shuffle } from '../lib/quiz'
 import { useT } from '../lib/useT'
 
-type Mode = 'type' | 'quiz' | 'match'
+type Mode = 'type' | 'quiz' | 'match' | 'challenge'
 type Outcome = 'right' | 'wrong' | 'close'
 
 const ROUND = 15
@@ -25,9 +28,11 @@ function Notice({ text, backTo }: { text: string; backTo: string }) {
   )
 }
 
-function Run({ mode, cards, backTo }: { mode: 'type' | 'quiz'; cards: Card[]; backTo: string }) {
+interface RunProps { mode: 'type' | 'quiz'; cards: Card[]; backTo: string; challenge?: { pool: Card[] } }
+
+function Run({ mode, cards, backTo, challenge }: RunProps) {
   const { t, f } = useT()
-  const fresh = () => shuffle(cards).slice(0, ROUND)
+  const fresh = () => (challenge ? shuffle(cards) : shuffle(cards).slice(0, ROUND))
   const [queue, setQueue] = useState(fresh)
   const [total, setTotal] = useState(queue.length)
   const [index, setIndex] = useState(0)
@@ -36,7 +41,11 @@ function Run({ mode, cards, backTo }: { mode: 'type' | 'quiz'; cards: Card[]; ba
   const [picked, setPicked] = useState<string | null>(null)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const card = queue[index]
-  const choices = useMemo(() => (mode === 'quiz' && card ? pickChoices(card, cards) : []), [mode, card, cards])
+  const choices = useMemo(() => (mode === 'quiz' && card ? pickChoices(card, challenge?.pool ?? cards) : []), [mode, card, cards, challenge])
+  const won = !card && challenge ? challengeWon(missed.size) : false
+  useEffect(() => {
+    if (won) recordWin()
+  }, [won])
 
   function settle(correct: boolean) {
     setOutcome(correct ? 'right' : 'wrong')
@@ -66,17 +75,18 @@ function Run({ mode, cards, backTo }: { mode: 'type' | 'quiz'; cards: Card[]; ba
 
   if (!card) {
     const ok = total - missed.size
+    const verdict = challenge ? (won ? t.more.challenge.won : t.more.challenge.lost) : f(t.modes.run.score, { ok, total })
     return (
       <div className="page solo">
         <div className="top"><Link to={backTo} className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close}><Icon name="close" /></Link></div>
-        <div className="stage"><div className="glow" /><Cami pose={ok * 2 < total ? 'comfort' : 'cheer'} alt="Cami" /></div>
+        <div className="stage"><div className="glow" /><Cami pose={challenge ? (won ? 'cheer' : 'comfort') : ok * 2 < total ? 'comfort' : 'cheer'} alt="Cami" /></div>
         <div style={{ textAlign: 'center' }}>
           <h1 className="t2" style={{ fontSize: 28 }}>{t.study.resultTitle}</h1>
-          <p className="sub" style={{ marginTop: 6 }}>{f(t.modes.run.score, { ok, total })}</p>
+          <p className="sub" style={{ marginTop: 6 }}>{verdict}</p>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'auto' }}>
-          <button className="btn btn-p" onClick={again}>{t.modes.run.again}</button>
-          <Link to={backTo} className="btn btn-s">{t.modes.run.back}</Link>
+          <button className="btn btn-p" onClick={again}>{challenge ? t.more.challenge.retry : t.modes.run.again}</button>
+          <Link to={backTo} className="btn btn-s">{challenge ? t.more.challenge.home : t.modes.run.back}</Link>
         </div>
       </div>
     )
@@ -90,7 +100,7 @@ function Run({ mode, cards, backTo }: { mode: 'type' | 'quiz'; cards: Card[]; ba
         <span className="fn num">{Math.min(index + 1, queue.length)}/{queue.length}</span>
       </div>
 
-      <div className="qcard"><span className="word"><RichText text={card.front} /></span></div>
+      <div className="qcard"><CardImage id={card.frontImage} /><span className="word"><RichText text={card.front} /></span></div>
 
       {mode === 'quiz' ? (
         <div className="choices">
@@ -127,6 +137,21 @@ function Run({ mode, cards, backTo }: { mode: 'type' | 'quiz'; cards: Card[]; ba
   )
 }
 
+function Challenge() {
+  const { t } = useT()
+  const [cards, setCards] = useState<Card[] | null>(null)
+  useEffect(() => {
+    void db.cards.toArray().then(setCards)
+  }, [])
+  const picked = useMemo(() => (cards ? pickChallenge(cards) : []), [cards])
+  if (!cards) return null
+  if (!canChallenge(cards)) return <Notice text={t.more.challenge.need} backTo="/" />
+  const pool = cards.filter((c) => c.kind !== 'cloze')
+  return (
+    <Run mode="quiz" cards={picked} backTo="/" challenge={{ pool }} />
+  )
+}
+
 export function Practice() {
   const { t } = useT()
   const [params] = useSearchParams()
@@ -136,10 +161,12 @@ export function Practice() {
   const [cards, setCards] = useState<Card[] | null>(null)
 
   useEffect(() => {
+    if (mode === 'challenge') return
     // Cloze cards have blanks inside the question, so these modes skip them.
     buildPracticeQueue(deckId || undefined).then((all) => setCards(all.filter((c) => c.kind !== 'cloze')))
-  }, [deckId])
+  }, [deckId, mode])
 
+  if (mode === 'challenge') return <Challenge />
   if (!cards) return null
   if (cards.length === 0) return <Notice text={t.modes.run.noCards} backTo={backTo} />
   if (mode === 'match') {

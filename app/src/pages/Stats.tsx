@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { Cami, type Pose } from '../components/Cami'
+import { Cami } from '../components/Cami'
 import { useOverview } from '../db/queries'
-import { bestStreak, reviewsPerDay } from '../db/stats'
+import { reviewsPerDay } from '../db/stats'
+import { loadChallenge } from '../lib/challenge'
+import { bestBand, difficultyByDeck, forecast, recallByBand } from '../lib/insights'
+import { STICKERS, collectFacts } from '../lib/stickers'
 import type { ReviewLog } from '../db/types'
 import { DAY_MS } from '../srs/sm2'
 import { dayKey, startOfDay } from '../lib/time'
@@ -118,11 +121,14 @@ export function Stats() {
     return { deck: d, n: logs.length, rate: logs.length ? Math.round((logs.filter((l) => l.rating >= 2).length / logs.length) * 100) : 0 }
   }).filter((r) => r.n > 0).sort((a, b) => b.n - a.n).slice(0, 4)
 
-  const badges: { key: string; pose: Pose; label: string; on: boolean }[] = [
-    { key: 'streak7', pose: 'happy', label: t.stats.streak7, on: bestStreak(perDay) >= 7 },
-    { key: 'cards100', pose: 'cheer', label: t.stats.cards100, on: data.logs.length >= 100 },
-    { key: 'owl', pose: 'sleep', label: t.stats.owl, on: data.logs.some((l) => new Date(l.at).getHours() < 5) },
-  ]
+  const facts = collectFacts(data, loadChallenge().total)
+  const owned = STICKERS.filter((s) => s.unlocked(facts)).length
+  const due7 = forecast(data.cards, now, 7)
+  const maxDue = Math.max(1, ...due7)
+  const bands = recallByBand(data.logs.filter((l) => l.at >= now - 60 * DAY_MS))
+  const best = bestBand(bands)
+  const hardRows = difficultyByDeck(data.cards).filter((r) => r.hard > 0).slice(0, 4)
+  const deckOf = new Map(data.decks.map((d) => [d.id, d]))
 
   return (
     <div className="page">
@@ -163,11 +169,70 @@ export function Stats() {
       )}
 
       <section className="sec">
-        <div className="sec-h"><h2>{t.stats.badges}</h2><span className="fn">{f(t.stats.badgeCount, { n: badges.filter((b) => b.on).length, m: badges.length })}</span></div>
-        <div className="badges">
-          {badges.map((b) => (
-            <div className={`card${b.on ? '' : ' locked'}`} key={b.key}><Cami pose={b.pose} /><span className="fn" style={{ color: 'var(--ink)' }}>{b.label}</span></div>
+        <div className="sec-h"><h2>{t.more.insights.forecast}</h2></div>
+        <div className="card pad">
+          <div className="forecast">
+            {due7.map((n, i) => (
+              <div className={`col${i === 0 ? ' today' : ''}`} key={i} title={f(t.stats.tipCards, { n })}>
+                <span className="num fn">{n}</span>
+                <i style={{ height: `${(n / maxDue) * 80}%` }} />
+              </div>
+            ))}
+          </div>
+          <div className="days fn" style={{ gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 8 }}>
+            {due7.map((_, i) => <span key={i}>{i === 0 ? t.more.insights.today : new Date(now + i * DAY_MS).toLocaleDateString(undefined, { weekday: 'short' })}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><h2>{t.more.insights.bestTime}</h2></div>
+        <div className="card pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <p className="sub">{best ? f(t.more.insights.bestIs, { band: t.more.insights.band[best] }) : t.more.insights.notEnough}</p>
+          {bands.map((b) => (
+            <div key={b.band} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span className="fn" style={{ width: 96 }}>{t.more.insights.band[b.band]}</span>
+              <div className="bar grow"><i style={{ width: `${b.rate}%`, background: b.band === best ? 'var(--mint-fg)' : undefined }} /></div>
+              <b className="num" style={{ width: 44, textAlign: 'right' }}>{b.total ? `${b.rate}%` : '–'}</b>
+            </div>
           ))}
+        </div>
+      </section>
+
+      {hardRows.length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><h2>{t.more.insights.difficulty}</h2></div>
+          <div className="list">
+            {hardRows.map((r) => {
+              const deck = deckOf.get(r.deckId)
+              return deck ? (
+                <div className="row" key={r.deckId}>
+                  <span className={`ico ${deck.tint}`}>{deck.glyph}</span>
+                  <span className="grow"><span className="ttl" style={{ display: 'block' }}>{deck.name}</span><div className="bar" style={{ marginTop: 6 }}><i style={{ width: `${r.percent}%`, background: 'var(--rose-fg, var(--primary))' }} /></div></span>
+                  <b className="num">{f(t.more.insights.hardShare, { n: r.percent })}</b>
+                </div>
+              ) : null
+            })}
+          </div>
+          <p className="fn">{t.more.insights.hardNote}</p>
+        </section>
+      )}
+
+      <section className="sec">
+        <div className="sec-h"><h2>{t.more.sticker.title}</h2><span className="fn">{f(t.more.sticker.count, { n: owned, m: STICKERS.length })}</span></div>
+        <div className="stickers">
+          {STICKERS.map((s) => {
+            const on = s.unlocked(facts)
+            const [now_, goal] = s.progress ? s.progress(facts) : [0, 0]
+            return (
+              <div className={`card sticker${on ? '' : ' locked'}`} key={s.id} title={t.more.sticker.hint[s.id as keyof typeof t.more.sticker.hint]}>
+                <Cami pose={s.pose} />
+                <span className="emo" aria-hidden="true">{s.emoji}</span>
+                <span className="fn" style={{ color: 'var(--ink)' }}>{t.more.sticker.name[s.id as keyof typeof t.more.sticker.name]}</span>
+                <span className="fn">{on ? '' : s.progress ? `${now_}/${goal}` : t.more.sticker.locked}</span>
+              </div>
+            )
+          })}
         </div>
       </section>
     </div>

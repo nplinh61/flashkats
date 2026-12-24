@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie'
-import type { Card, Deck, Folder, ReviewLog, Tombstone } from './types'
+import type { Card, Deck, Folder, ImageRow, ReviewLog, Tombstone } from './types'
 
 class FlashkatsDb extends Dexie {
   folders!: Table<Folder, string>
@@ -7,6 +7,7 @@ class FlashkatsDb extends Dexie {
   cards!: Table<Card, string>
   logs!: Table<ReviewLog, string>
   tombstones!: Table<Tombstone, string>
+  images!: Table<ImageRow, string>
 
   constructor(name = 'flashkats') {
     super(name)
@@ -17,6 +18,7 @@ class FlashkatsDb extends Dexie {
       logs: 'id, cardId, deckId, at',
     })
     this.version(2).stores({ tombstones: 'id' })
+    this.version(3).stores({ images: 'id' })
   }
 }
 

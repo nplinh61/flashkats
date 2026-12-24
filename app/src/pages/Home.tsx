@@ -5,6 +5,7 @@ import { PomodoroCard } from '../components/Pomodoro'
 import { useOverview } from '../db/queries'
 import { isNew } from '../db/study'
 import { masteryOf, reviewsPerDay, streakOf } from '../db/stats'
+import { CHALLENGE_MAX_MISSES, CHALLENGE_SIZE, canChallenge, doneToday as challengeDone, loadChallenge } from '../lib/challenge'
 import { greeting, longDate } from '../lib/format'
 import { moodOf } from '../lib/mood'
 import { useSettings } from '../lib/settings'
@@ -88,6 +89,17 @@ export function Home() {
           </div>
           <div className="bar"><i style={{ width: `${Math.min(100, (doneToday / dailyGoal) * 100)}%` }} /></div>
         </div>
+      )}
+
+      {!empty && (
+        <section className="card pad challenge">
+          <Cami pose="surprise" />
+          <div className="grow">
+            <span className="hl" style={{ display: 'block' }}>{t.more.challenge.title}</span>
+            <span className="sub">{challengeDone(loadChallenge(), now) ? t.more.challenge.done : canChallenge(data.cards) ? f(t.more.challenge.body, { n: CHALLENGE_SIZE, m: CHALLENGE_MAX_MISSES }) : t.more.challenge.need}</span>
+          </div>
+          {canChallenge(data.cards) && !challengeDone(loadChallenge(), now) && <Link to="/practice?mode=challenge" className="btn btn-p">{t.more.challenge.start}</Link>}
+        </section>
       )}
 
       {!empty && <PomodoroCard />}

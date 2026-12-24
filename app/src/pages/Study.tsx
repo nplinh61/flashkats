@@ -5,6 +5,7 @@ import { Confetti } from '../components/Confetti'
 import { Icon } from '../components/Icon'
 import { PomodoroChip } from '../components/Pomodoro'
 import { ClozeText, RichText } from '../components/RichText'
+import { CardImage } from '../components/CardImage'
 import { clozeFilled, clozeMasked } from '../lib/cloze'
 import { db } from '../db/db'
 import { buildPracticeQueue, buildQueue, review } from '../db/study'
@@ -178,13 +179,18 @@ export function Study() {
           {deck && <span className="st peach tag">{practice ? `${t.study.practiceTag} · ${deck}` : deck}</span>}
           {card.kind === 'cloze' ? (
             <>
+              <CardImage id={card.frontImage} />
               <span className={flipped ? 'answer' : 'word'}><ClozeText text={card.front} reveal={flipped} /></span>
               {!flipped && <span className="fn hint">{t.study.flipHint}</span>}
             </>
           ) : flipped ? (
-            <span className="answer"><RichText text={card.back} /></span>
+            <>
+              <CardImage id={card.backImage} />
+              <span className="answer"><RichText text={card.back} /></span>
+            </>
           ) : (
             <>
+              <CardImage id={card.frontImage} />
               <span className="word"><RichText text={card.front} /></span>
               <span className="fn hint">{t.study.flipHint}</span>
             </>

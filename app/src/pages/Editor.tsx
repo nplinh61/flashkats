@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { createCard, deleteCard, updateCard } from '../db/cards'
+import { deleteImages, saveImage } from '../db/images'
+import { fileToDataUrl } from '../lib/image'
+import { CardImage } from '../components/CardImage'
 import { db } from '../db/db'
 import { useOverview } from '../db/queries'
 import type { CardSkin } from '../db/types'
@@ -29,12 +32,18 @@ export function Editor() {
   const [leech, setLeech] = useState(false)
   const [kind, setKind] = useState<'basic' | 'cloze'>('basic')
   const areaRef = useRef<HTMLTextAreaElement>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [images, setImages] = useState<{ front?: string; back?: string }>({})
+  const saved = useRef<{ front?: string; back?: string }>({})
+  const [imgError, setImgError] = useState(false)
 
   useEffect(() => {
     if (!cardId) return
     db.cards.get(cardId).then((c) => {
       if (!c) return
       setDeckId(c.deckId); setFront(c.front); setBack(c.back); setTags(c.tags); setSkin(c.skin); setLeech(isLeech(c)); setKind(c.kind ?? 'basic')
+      const pics = { front: c.frontImage, back: c.backImage }
+      setImages(pics); saved.current = pics
     })
   }, [cardId])
 
@@ -49,9 +58,12 @@ export function Editor() {
 
   async function persist(): Promise<boolean> {
     if (!valid) return false
-    const fields = { deckId, front: front.trim(), back: cloze ? '' : back.trim(), tags, skin, kind }
+    const fields = { deckId, front: front.trim(), back: cloze ? '' : back.trim(), tags, skin, kind, frontImage: images.front, backImage: cloze ? undefined : images.back }
     if (cardId) await updateCard(cardId, fields)
     else await createCard(fields)
+    const keep = [fields.frontImage, fields.backImage]
+    await deleteImages([saved.current.front, saved.current.back].filter((id) => !keep.includes(id)))
+    saved.current = { front: fields.frontImage, back: fields.backImage }
     return true
   }
 
@@ -61,7 +73,7 @@ export function Editor() {
 
   async function saveAndNew() {
     if (!(await persist())) return
-    setFront(''); setBack(''); setSide('front')
+    setFront(''); setBack(''); setSide('front'); setImages({}); saved.current = {}
     setParams({ deck: deckId })
   }
 
@@ -84,6 +96,17 @@ export function Editor() {
   const activeSide = cloze ? 'front' : side
   const value = activeSide === 'front' ? front : back
   const setValue = activeSide === 'front' ? setFront : setBack
+
+  async function pickImage(file: File | undefined) {
+    if (!file) return
+    try {
+      const id = await saveImage(await fileToDataUrl(file))
+      setImages((m) => ({ ...m, [activeSide]: id }))
+      setImgError(false)
+    } catch {
+      setImgError(true)
+    }
+  }
 
   function hideSelection() {
     const el = areaRef.current
@@ -123,6 +146,14 @@ export function Editor() {
         <textarea ref={areaRef} autoFocus value={value} onChange={(e) => setValue(e.target.value)} aria-label={t.editor[activeSide]}
           placeholder={activeSide === 'front' ? t.editor.frontPlaceholder : t.editor.backPlaceholder} />
       </div>
+
+      <div className="img-tools">
+        <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { void pickImage(e.target.files?.[0]); e.target.value = '' }} />
+        <CardImage id={images[activeSide]} />
+        <button type="button" className="btn btn-s sm" onClick={() => fileRef.current?.click()}>{images[activeSide] ? t.more.img.change : t.more.img.add}</button>
+        {images[activeSide] && <button type="button" className="btn btn-s sm" onClick={() => setImages((m) => ({ ...m, [activeSide]: undefined }))}>{t.more.img.remove}</button>}
+      </div>
+      <p className="fn">{imgError ? t.more.img.fail : t.more.img.note}</p>
 
       {cloze && (
         <div className="cloze-tools">

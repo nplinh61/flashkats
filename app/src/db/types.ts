@@ -35,12 +35,21 @@ export interface Card extends SrsState {
   back: string
   /** Missing means a basic card. */
   kind?: 'basic' | 'cloze'
+  /** Ids of pictures in the images table. Pictures stay on this device. */
+  frontImage?: string
+  backImage?: string
   tags: string[]
   skin: CardSkin
   /** Day the card was first studied, null while it is still new */
   introducedAt: number | null
   createdAt: number
   updatedAt: number
+}
+
+/** A picture shrunk to a JPEG data URL. */
+export interface ImageRow {
+  id: string
+  data: string
 }
 
 export interface ReviewLog {
