@@ -18,6 +18,7 @@ export const de: Dict = {
     bubbleDue: 'Miau! Lass uns heute zusammen lernen.', bubbleDone: 'Super, für heute bist du fertig!',
   },
   study: {
+    emptyDone: 'Du hast heute alles wiederholt!', practice: '{n} Karten zusätzlich üben', practiceNote: 'Zusätzliches Üben ändert den Lernplan nicht.', practiceTag: 'Extra üben',
     show: 'Antwort zeigen', end: 'Sitzung beenden', empty: 'Keine Karten zum Wiederholen.', flipHint: 'Tippen zum Umdrehen',
     rate: { 0: 'Vergessen', 1: 'Schwer', 2: 'Gut', 3: 'Leicht' },
     resultTitle: 'Sitzung geschafft!', resultBody: 'Du wusstest {ok} von {total} Karten. Cami ist stolz.',

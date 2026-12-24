@@ -16,6 +16,7 @@ export const vi = {
     bubbleDue: 'Meo! Hôm nay mình ôn cùng nhau nhé.', bubbleDone: 'Giỏi quá, hôm nay xong rồi!',
   },
   study: {
+    emptyDone: 'Hôm nay bạn đã ôn hết thẻ rồi!', practice: 'Ôn thêm {n} thẻ', practiceNote: 'Ôn thêm không làm thay đổi lịch ôn của thẻ.', practiceTag: 'Ôn thêm',
     show: 'Hiện đáp án', end: 'Kết thúc phiên', empty: 'Không có thẻ nào cần ôn.', flipHint: 'Chạm để lật',
     rate: { 0: 'Quên', 1: 'Khó', 2: 'Được', 3: 'Dễ' },
     resultTitle: 'Xong phiên học!', resultBody: 'Bạn nhớ {ok} trên {total} thẻ. Cami tự hào lắm.',

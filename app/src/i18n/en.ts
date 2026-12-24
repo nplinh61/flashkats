@@ -18,6 +18,7 @@ export const en: Dict = {
     bubbleDue: 'Meow! Let’s study together today.', bubbleDone: 'Great job, you are done for today!',
   },
   study: {
+    emptyDone: 'You have reviewed everything for today!', practice: 'Practice {n} more cards', practiceNote: 'Extra practice does not change the review schedule.', practiceTag: 'Extra practice',
     show: 'Show answer', end: 'End session', empty: 'No cards to review.', flipHint: 'Tap to flip',
     rate: { 0: 'Forgot', 1: 'Hard', 2: 'Good', 3: 'Easy' },
     resultTitle: 'Session complete!', resultBody: 'You remembered {ok} of {total} cards. Cami is proud.',

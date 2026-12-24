@@ -25,6 +25,16 @@ export async function buildQueue({ deckId, newPerDay, now = Date.now() }: QueueO
   return [...due, ...fresh]
 }
 
+/** Every card in the scope in random order. Used for extra practice after the daily work is done. */
+export async function buildPracticeQueue(deckId?: string): Promise<Card[]> {
+  const cards = deckId ? await db.cards.where('deckId').equals(deckId).toArray() : await db.cards.toArray()
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[cards[i], cards[j]] = [cards[j], cards[i]]
+  }
+  return cards
+}
+
 export async function dueCount(deckId?: string, now = Date.now()): Promise<number> {
   const cards = deckId ? await db.cards.where('deckId').equals(deckId).toArray() : await db.cards.toArray()
   const end = endOfDay(now)

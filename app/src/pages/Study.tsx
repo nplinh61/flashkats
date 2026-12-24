@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Cami } from '../components/Cami'
 import { Icon } from '../components/Icon'
 import { db } from '../db/db'
-import { buildQueue, review } from '../db/study'
+import { buildPracticeQueue, buildQueue, review } from '../db/study'
 import { daysAgo, reviewsPerDay, streakOf } from '../db/stats'
 import type { Card } from '../db/types'
 import type { Rating } from '../srs/types'
@@ -41,11 +41,13 @@ function Result({ summary, onAgain }: { summary: Summary; onAgain: () => void })
 }
 
 export function Study() {
-  const { t } = useT()
+  const { t, f } = useT()
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const deckId = params.get('deck') ?? undefined
+  const practice = params.get('practice') === '1'
   const [queue, setQueue] = useState<Card[] | null>(null)
+  const [cardTotal, setCardTotal] = useState(0)
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [stats, setStats] = useState({ total: 0, ok: 0 })
@@ -53,8 +55,13 @@ export function Study() {
   const [summary, setSummary] = useState<Summary | null>(null)
 
   useEffect(() => {
-    buildQueue({ deckId, newPerDay: getSettings().newPerDay }).then(setQueue)
-  }, [deckId])
+    setQueue(null)
+    setIndex(0)
+    setSummary(null)
+    if (practice) buildPracticeQueue(deckId).then(setQueue)
+    else buildQueue({ deckId, newPerDay: getSettings().newPerDay }).then(setQueue)
+    buildPracticeQueue(deckId).then((all) => setCardTotal(all.length))
+  }, [deckId, practice])
 
   const card = queue?.[index]
   const deck = useDeckName(card?.deckId)
@@ -66,13 +73,14 @@ export function Study() {
 
   const rate = useCallback(async (rating: Rating) => {
     if (!card || !queue) return
-    const next = await review(card, rating)
+    // Extra practice never changes the review schedule.
+    const next = practice ? card : await review(card, rating)
     if (rating <= 1) hardRef.current.set(card.id, next)
     setStats((s) => ({ total: s.total + 1, ok: s.ok + (rating >= 2 ? 1 : 0) }))
     setFlipped(false)
     if (rating === 0) setQueue([...queue, next])
     setIndex((i) => i + 1)
-  }, [card, queue])
+  }, [card, queue, practice])
 
   useEffect(() => {
     if (queue && queue.length > 0 && !card && !summary) void finish()
@@ -104,7 +112,16 @@ export function Study() {
     return (
       <div className="page solo">
         <div className="top"><Link to="/" className="ibtn tip-l" data-tip={t.common.close} aria-label={t.common.close}><Icon name="close" /></Link></div>
-        <div className="empty"><Cami pose="sleep" /><p className="sub">{t.study.empty}</p></div>
+        <div className="empty">
+          <Cami pose="sleep" />
+          <p className="sub">{cardTotal > 0 ? t.study.emptyDone : t.study.empty}</p>
+          {cardTotal > 0 && (
+            <>
+              <Link to={`/study?practice=1${deckId ? `&deck=${deckId}` : ''}`} className="btn btn-p">{f(t.study.practice, { n: cardTotal })}</Link>
+              <p className="fn">{t.study.practiceNote}</p>
+            </>
+          )}
+        </div>
       </div>
     )
   }
@@ -122,7 +139,7 @@ export function Study() {
       {card && (
         <button className="flash" onClick={() => setFlipped(true)} style={{ background: SKIN_BG[skin], backgroundSize: SKIN_SIZE[skin] }} aria-label={flipped ? card.back : t.study.show}>
           <Cami pose="cheer" className="cami" />
-          {deck && <span className="st peach tag">{deck}</span>}
+          {deck && <span className="st peach tag">{practice ? `${t.study.practiceTag} · ${deck}` : deck}</span>}
           {flipped ? (
             <span className="answer">{card.back}</span>
           ) : (
