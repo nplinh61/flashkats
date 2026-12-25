@@ -310,7 +310,6 @@ Các ý đã nảy ra trong lúc dùng thử, chưa làm.
 
 ### Giống Anki hơn
 
-- **Bước học (learning steps):** thẻ mới đi qua các lần ôn ngắn trong ngày (ví dụ 1 phút, 10 phút) rồi mới vào lịch ngày. Khi đó mới có số "đang học" màu đỏ như Anki, bên cạnh số mới (xanh dương) và số đến hạn (xanh lá). Hiện app chỉ có hai số.
 - **Giới hạn thẻ mới theo từng bộ:** hiện "Thẻ mới mỗi ngày" dùng chung cho mọi bộ. Anki cho đặt riêng từng bộ.
 - **FSRS (#20):** làm sau khi có đủ dữ liệu học thật. Cho chọn trong Cài đặt, mặc định vẫn là SM-2.
 

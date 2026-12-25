@@ -15,9 +15,10 @@ function DeckTile({ deck, data }: { deck: Deck; data: Overview }) {
   const { newPerDay } = useSettings()
   const cards = data.cards.filter((c) => c.deckId === deck.id)
   const now = Date.now()
-  const { fresh, due } = deckCounts(cards, newRoom(data.cards, newPerDay, now), now)
+  const { fresh, learning, due } = deckCounts(cards, newRoom(data.cards, newPerDay, now), now)
   const counts = [
     fresh > 0 && { kind: 'new', text: f(t.library.fresh, { n: fresh }) },
+    learning > 0 && { kind: 'learn', text: f(t.library.learning, { n: learning }) },
     due > 0 && { kind: 'due', text: f(t.library.due, { n: due }) },
   ].filter((c): c is { kind: string; text: string } => c !== false)
   const mastery = masteryOf(cards)

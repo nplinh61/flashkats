@@ -26,9 +26,9 @@ describe('study queue', () => {
     const deck = await createDeck({ name: 'Test' })
     const card = await createCard({ deckId: deck.id, front: 'a', back: 'b' })
     const now = Date.now()
-    await review(card, 2, now)
+    await review(card, 3, now)
     expect(await buildQueue({ deckId: deck.id, newPerDay: 0, now })).toHaveLength(0)
-    expect(await buildQueue({ deckId: deck.id, newPerDay: 0, now: now + 2 * DAY_MS })).toHaveLength(1)
+    expect(await buildQueue({ deckId: deck.id, newPerDay: 0, now: now + 5 * DAY_MS })).toHaveLength(1)
   })
 })
 

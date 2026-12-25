@@ -1,7 +1,7 @@
 import { db } from './db'
 import type { Card, ReviewLog } from './types'
 import type { Rating } from '../srs/types'
-import { sm2 } from '../srs/sm2'
+import { isLearning, sm2 } from '../srs/sm2'
 import { newId } from '../lib/id'
 import { endOfDay, startOfDay } from '../lib/time'
 
@@ -20,11 +20,14 @@ export function newRoom(cards: Card[], newPerDay: number, now: number): number {
 }
 
 /** Counts shown for a deck, like the Anki deck list: new cards left today and cards due. */
-export function deckCounts(deckCards: Card[], room: number, now: number): { fresh: number; due: number } {
+export function deckCounts(deckCards: Card[], room: number, now: number): { fresh: number; learning: number; due: number } {
   const end = endOfDay(now)
+  const waiting = deckCards.filter((c) => !isNew(c) && c.due <= end)
+  const learning = waiting.filter(isLearning).length
   return {
     fresh: Math.min(room, deckCards.filter(isNew).length),
-    due: deckCards.filter((c) => !isNew(c) && c.due <= end).length,
+    learning,
+    due: waiting.length - learning,
   }
 }
 

@@ -18,11 +18,20 @@ import { isLeech } from '../lib/leech'
 import { milestoneOf, resultPose } from '../lib/mood'
 import { resolveLang } from '../lib/langdetect'
 import { hasVoice, speak, stopSpeaking } from '../lib/speech'
-import { dayKey, startOfDay } from '../lib/time'
+import { dayKey, formatGap, startOfDay } from '../lib/time'
+import { isLearning, sm2 } from '../srs/sm2'
 import { useT } from '../lib/useT'
 
 const RATE_STYLE: Record<Rating, string> = { 0: 'rose', 1: 'butter', 2: 'mint', 3: 'sky' }
 const RATINGS: Rating[] = [0, 1, 2, 3]
+
+/** Puts a card back into the session: a few cards later for a short wait, at the end for practice. */
+function requeue(queue: Card[], index: number, card: Card, waitMs: number): Card[] {
+  const remaining = queue.length - index - 1
+  const gap = waitMs <= 0 ? remaining : Math.min(remaining, Math.max(2, Math.round(waitMs / 60_000)))
+  const at = index + 1 + gap
+  return [...queue.slice(0, at), card, ...queue.slice(at)]
+}
 
 interface Summary { total: number; ok: number; hard: Card[]; streak: number; goalReached: boolean; goal: number }
 
@@ -79,6 +88,7 @@ export function Study() {
   }, [deckId, practice])
 
   const card = queue?.[index]
+  const now = Date.now()
   const deckData = useDeck(card?.deckId)
   const deck = deckData?.name ?? ''
   const spoken = !card ? '' : card.kind === 'cloze' ? (flipped ? clozeFilled(card.front) : clozeMasked(card.front)) : flipped ? card.back : card.front
@@ -113,9 +123,9 @@ export function Study() {
     if (rating <= 1) hardRef.current.set(card.id, next)
     setStats((s) => ({ total: s.total + 1, ok: s.ok + (rating >= 2 ? 1 : 0) }))
     setFlipped(false)
-    if (rating === 0) setQueue([...queue, next])
+    if (practice ? rating === 0 : isLearning(next)) setQueue(requeue(queue, index, next, practice ? 0 : next.due - Date.now()))
     setIndex((i) => i + 1)
-  }, [card, queue, practice])
+  }, [card, queue, index, practice])
 
   useEffect(() => {
     if (queue && queue.length > 0 && !card && !summary) void finish()
@@ -207,7 +217,7 @@ export function Study() {
           <div className="rate">
             {RATINGS.map((r) => (
               <button key={r} className={RATE_STYLE[r]} onClick={() => rate(r)}>
-                {t.study.rate[r]}<small>{r + 1}</small>
+                {t.study.rate[r]}<small>{practice ? r + 1 : formatGap(sm2.next(card!, r, now).due - now)}</small>
               </button>
             ))}
           </div>

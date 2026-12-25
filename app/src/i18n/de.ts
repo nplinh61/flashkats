@@ -27,7 +27,7 @@ export const de: Dict = {
   },
   library: {
     title: 'Bibliothek', searchPlaceholder: 'Decks suchen', newDeck: 'Neues Deck', pinned: 'Angeheftet', folders: 'Semester',
-    cardsMastery: '{n} Karten · {m}% gelernt', due: '{n} fällig', fresh: '{n} neu', allDone: 'Alles wiederholt', empty: 'Noch keine Decks.',
+    cardsMastery: '{n} Karten · {m}% gelernt', due: '{n} fällig', fresh: '{n} neu', learning: '{n} lernen', allDone: 'Alles wiederholt', empty: 'Noch keine Decks.',
     deckName: 'Name des Decks', folder: 'Semester oder Ordner', noFolder: 'Keiner', newFolder: 'Neuer Ordner',
     examDate: 'Prüfungsdatum', color: 'Farbe',
   },

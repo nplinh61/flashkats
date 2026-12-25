@@ -9,8 +9,13 @@ const card = (over: Partial<Card>): Card => ({ id: 'x', deckId: 'd', front: 'a',
 describe('deck counts', () => {
   it('counts new cards up to the room left, and due cards apart', () => {
     const cards = [card({}), card({}), card({}), card({ introducedAt: NOW - 3 * DAY, due: NOW - DAY }), card({ introducedAt: NOW - 3 * DAY, due: NOW + 5 * DAY })]
-    expect(deckCounts(cards, 2, NOW)).toEqual({ fresh: 2, due: 1 })
-    expect(deckCounts(cards, 0, NOW)).toEqual({ fresh: 0, due: 1 })
+    expect(deckCounts(cards, 2, NOW)).toEqual({ fresh: 2, learning: 0, due: 1 })
+    expect(deckCounts(cards, 0, NOW)).toEqual({ fresh: 0, learning: 0, due: 1 })
+  })
+
+  it('counts cards in learning steps apart from reviews', () => {
+    const cards = [card({ introducedAt: NOW - 1000, step: 0, due: NOW + 60_000 }), card({ introducedAt: NOW - 3 * DAY, reps: 2, due: NOW - DAY })]
+    expect(deckCounts(cards, 0, NOW)).toEqual({ fresh: 0, learning: 1, due: 1 })
   })
 
   it('shrinks the room by cards introduced today', () => {

@@ -25,7 +25,7 @@ export const vi = {
   },
   library: {
     title: 'Thư viện', searchPlaceholder: 'Tìm bộ thẻ', newDeck: 'Bộ thẻ mới', pinned: 'Đã ghim', folders: 'Học kỳ',
-    cardsMastery: '{n} thẻ · thuộc {m}%', due: '{n} đến hạn', fresh: '{n} thẻ mới', allDone: 'Đã ôn xong', empty: 'Chưa có bộ thẻ nào.',
+    cardsMastery: '{n} thẻ · thuộc {m}%', due: '{n} đến hạn', fresh: '{n} thẻ mới', learning: '{n} đang học', allDone: 'Đã ôn xong', empty: 'Chưa có bộ thẻ nào.',
     deckName: 'Tên bộ thẻ', folder: 'Học kỳ hoặc thư mục', noFolder: 'Không có', newFolder: 'Thư mục mới',
     examDate: 'Ngày thi', color: 'Màu',
   },

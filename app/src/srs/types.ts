@@ -9,6 +9,11 @@ export interface SrsState {
   ease: number
   reps: number
   lapses: number
+  /**
+   * Position in the short steps of the same day, like Anki's learning and relearning.
+   * Missing means the card is new or already on day-long intervals.
+   */
+  step?: number
 }
 
 /** A scheduler is replaceable: SM-2 today, FSRS later. */

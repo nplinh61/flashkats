@@ -187,6 +187,7 @@ mark.blank{background:var(--primary-soft);color:var(--primary-ink);border-radius
 .remind{display:flex;align-items:center;gap:12px;font-weight:600;background:var(--primary-soft)}
 .remind img{width:44px;height:44px;object-fit:contain;flex:none}
 .cnt-new{color:light-dark(#2563b8,#7db4f5)}
+.cnt-learn{color:light-dark(#c0392b,#ff8a80)}
 .cnt-due{color:light-dark(#18803f,#6fd39a)}
 .cnt .sep{color:var(--muted);font-style:normal}
 .cover .st{word-spacing:.2em}
