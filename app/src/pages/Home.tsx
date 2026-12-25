@@ -8,15 +8,17 @@ import { masteryOf, reviewsPerDay, streakOf } from '../db/stats'
 import { CHALLENGE_MAX_MISSES, CHALLENGE_SIZE, canChallenge, doneToday as challengeDone, loadChallenge } from '../lib/challenge'
 import { greeting, longDate } from '../lib/format'
 import { moodOf } from '../lib/mood'
+import { shouldRemind } from '../lib/reminder'
 import { useSettings } from '../lib/settings'
 import { daysUntil, endOfDay, startOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
 
 const MIN_PER_CARD = 0.5
+const EXAM_HINT_DAYS = 14
 
 export function Home() {
   const { t, f, lang } = useT()
-  const { newPerDay, dailyGoal } = useSettings()
+  const { newPerDay, dailyGoal, reminderTime } = useSettings()
   const data = useOverview()
   if (!data) return null
 
@@ -39,6 +41,8 @@ export function Home() {
     .filter((d) => d.examDate !== null && daysUntil(d.examDate, now) >= 0)
     .sort((a, b) => a.examDate! - b.examDate!)[0]
   const empty = data.decks.length === 0
+  const examSoon = exam && daysUntil(exam.examDate!, now) <= EXAM_HINT_DAYS ? exam : undefined
+  const remind = shouldRemind(reminderTime, now, dueTotal, doneToday)
 
   return (
     <div className="page">
@@ -49,6 +53,8 @@ export function Home() {
         </div>
         <span className="pill pinkt"><Icon name="flame" small />{f(t.home.streak, { n: streak })}</span>
       </header>
+
+      {remind && <div className="card pad remind" role="status"><Cami pose="happy" />{f(t.more.remind.banner, { n: dueTotal })}</div>}
 
       {empty ? (
         <div className="card empty">
@@ -89,6 +95,16 @@ export function Home() {
           </div>
           <div className="bar"><i style={{ width: `${Math.min(100, (doneToday / dailyGoal) * 100)}%` }} /></div>
         </div>
+      )}
+
+      {examSoon && (
+        <section className="card pad challenge">
+          <div className="grow">
+            <span className="hl" style={{ display: 'block' }}>{t.more.exam.suggestTitle}</span>
+            <span className="sub">{f(t.more.exam.suggest, { name: examSoon.name, n: daysUntil(examSoon.examDate!, now) })}</span>
+          </div>
+          <Link to={`/exam/${examSoon.id}`} className="btn btn-p">{t.more.exam.start}</Link>
+        </section>
       )}
 
       {!empty && (

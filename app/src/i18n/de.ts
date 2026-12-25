@@ -87,6 +87,20 @@ export const de: Dict = {
     },
   },
   more: {
+    exam: {
+      hint: 'Test mit Zeitlimit und gemischten Fragen',
+      intro: 'Ein Test mit Zeitlimit zu "{name}". Ohne Hilfen, das Ergebnis siehst du am Ende.',
+      count: 'Fragen', minutes: 'Minuten', start: 'Test starten', finish: 'Abgeben', timeLeft: 'Restzeit',
+      need: 'Für eine Probeprüfung brauchst du mindestens 2 Karten (keine Lückentexte) in diesem Stapel.',
+      score: 'Du hast {ok} von {total} richtig.', timeUp: 'Die Zeit ist um.', wrongTitle: 'Das solltest du wiederholen', yours: 'Deine Antwort', blank: '(leer)', correct: 'Richtig',
+      again: 'Neuer Test', history: 'Testergebnisse', best: 'Bestwert {n}%',
+      suggestTitle: 'Probeprüfung', suggest: '"{name}" ist in {n} Tagen dran. Mach eine Probeprüfung.',
+    },
+    remind: {
+      time: 'Tägliche Erinnerung', banner: 'Cami vermisst dich! {n} Karten warten.', calendar: 'Zur Kalender-App hinzufügen',
+      hint: 'Die Erinnerung erscheint auf der Heute-Seite. Für eine Meldung auf dem Handy füge sie deiner Kalender-App hinzu.',
+      eventTitle: 'Flashkats: Zeit zum Lernen mit Cami',
+    },
     img: {
       add: 'Bild hinzufügen',
       change: 'Bild ändern',

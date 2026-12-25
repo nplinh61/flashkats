@@ -1,8 +1,10 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { DeckSheet } from '../components/DeckSheet'
 import { PasteSheet } from '../components/PasteSheet'
 import { Icon } from '../components/Icon'
+import { db } from '../db/db'
 import { deleteDeck, updateDeck } from '../db/decks'
 import { importCsv } from '../db/cards'
 import { exportDeck } from '../db/share'
@@ -30,6 +32,7 @@ export function DeckPage() {
   const [editing, setEditing] = useState(false)
   const [pasting, setPasting] = useState(false)
   const [onlyLeech, setOnlyLeech] = useState(false)
+  const exams = useLiveQuery(() => db.exams.where('deckId').equals(id).sortBy('at').then((all) => all.slice(-12)), [id]) ?? []
   if (!data) return null
 
   const deck = data.decks.find((d) => d.id === id)
@@ -107,17 +110,29 @@ export function DeckPage() {
       <section className="sec">
         <div className="sec-h"><h2>{t.deck.otherModes}</h2></div>
         <div className="list">
-          {([['modeQuiz', 'sky', '?', 'quiz'], ['modeType', 'lilac', 'Aa', 'type'], ['modeMatch', 'mint', '⇄', 'match'], ['modeExam', 'rose', '✓', null]] as const).map(([key, tint, g, mode]) => (
-            <Link className="row" key={key} to={mode ? `/practice?mode=${mode}&deck=${id}` : '#'} aria-disabled={!mode || cards.length === 0} style={mode ? undefined : { opacity: 0.6, pointerEvents: 'none' }}>
+          {([['modeQuiz', 'sky', '?', 'quiz'], ['modeType', 'lilac', 'Aa', 'type'], ['modeMatch', 'mint', '⇄', 'match'], ['modeExam', 'rose', '✓', 'exam']] as const).map(([key, tint, g, mode]) => (
+            <Link className="row" key={key} to={mode === 'exam' ? `/exam/${id}` : `/practice?mode=${mode}&deck=${id}`} aria-disabled={cards.length === 0}>
               <span className={`ico ${tint}`}>{g}</span>
               <span className="grow">
                 <span className="ttl" style={{ display: 'block' }}>{t.deck[key]}</span>
-                <span className="meta">{key === 'modeType' ? t.deck.modeTypeHint : mode ? t.modes.run.note : t.deck.soon}</span>
+                <span className="meta">{key === 'modeType' ? t.deck.modeTypeHint : mode === 'exam' ? t.more.exam.hint : t.modes.run.note}</span>
               </span>
             </Link>
           ))}
         </div>
       </section>
+
+      {exams.length > 0 && (
+        <section className="sec">
+          <div className="sec-h"><h2>{t.more.exam.history}</h2><span className="fn">{f(t.more.exam.best, { n: Math.max(...exams.map((e) => Math.round((e.correct / e.total) * 100))) })}</span></div>
+          <div className="exam-hist" role="img" aria-label={t.more.exam.history}>
+            {exams.map((e) => {
+              const p = Math.round((e.correct / e.total) * 100)
+              return <i key={e.id} style={{ height: `${Math.max(6, p)}%` }} title={`${p}%`}><b className="num">{p}</b></i>
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="sec">
         <div className="sec-h">

@@ -60,6 +60,16 @@ export interface ReviewLog {
   rating: Rating
 }
 
+/** One finished mock exam. Kept on this device. */
+export interface ExamResult {
+  id: string
+  deckId: string
+  at: number
+  total: number
+  correct: number
+  seconds: number
+}
+
 /** Marks a deleted row so that sync can remove it on the other device. */
 export interface Tombstone {
   id: string

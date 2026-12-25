@@ -85,6 +85,20 @@ export const vi = {
     },
   },
   more: {
+    exam: {
+      hint: 'Bài kiểm tra có giờ, nhiều dạng câu hỏi',
+      intro: 'Bài kiểm tra có giờ cho "{name}". Không có gợi ý, điểm hiện ở cuối bài.',
+      count: 'Số câu', minutes: 'Số phút', start: 'Bắt đầu thi', finish: 'Nộp bài', timeLeft: 'Thời gian còn lại',
+      need: 'Cần ít nhất 2 thẻ (không phải điền chỗ trống) trong bộ này để thi thử.',
+      score: 'Bạn đúng {ok} trên {total} câu.', timeUp: 'Hết giờ.', wrongTitle: 'Cần ôn lại', yours: 'Bạn trả lời', blank: '(bỏ trống)', correct: 'Đáp án',
+      again: 'Thi lại', history: 'Điểm các lần thi', best: 'Cao nhất {n}%',
+      suggestTitle: 'Thi thử', suggest: '"{name}" thi sau {n} ngày. Làm thử một bài nhé.',
+    },
+    remind: {
+      time: 'Nhắc học mỗi ngày', banner: 'Cami nhớ bạn! Còn {n} thẻ đang chờ.', calendar: 'Thêm vào ứng dụng Lịch',
+      hint: 'Lời nhắc hiện ở trang Hôm nay. Muốn có thông báo trên điện thoại, hãy thêm vào ứng dụng Lịch.',
+      eventTitle: 'Flashkats: đến giờ học cùng Cami',
+    },
     img: {
       add: 'Thêm ảnh',
       change: 'Đổi ảnh',

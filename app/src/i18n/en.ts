@@ -87,6 +87,20 @@ export const en: Dict = {
     },
   },
   more: {
+    exam: {
+      hint: 'Timed test with mixed questions',
+      intro: 'A timed test on "{name}". No hints, and your score shows at the end.',
+      count: 'Questions', minutes: 'Minutes', start: 'Start exam', finish: 'Finish', timeLeft: 'Time left',
+      need: 'You need at least 2 cards (not cloze) in this deck to take a mock exam.',
+      score: 'You got {ok} of {total} right.', timeUp: 'Time is up.', wrongTitle: 'Review these', yours: 'Your answer', blank: '(blank)', correct: 'Correct',
+      again: 'New exam', history: 'Exam scores', best: 'Best {n}%',
+      suggestTitle: 'Mock exam', suggest: '"{name}" is in {n} days. Try a mock exam.',
+    },
+    remind: {
+      time: 'Daily reminder', banner: 'Cami misses you! {n} cards are waiting.', calendar: 'Add to Calendar app',
+      hint: 'The reminder shows on the Today page. For a phone alert, add it to your Calendar app.',
+      eventTitle: 'Flashkats: time to study with Cami',
+    },
     img: {
       add: 'Add image',
       change: 'Change image',

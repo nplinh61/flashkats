@@ -49,7 +49,8 @@ export async function updateDeck(id: string, patch: Partial<Omit<Deck, 'id' | 'c
 }
 
 export async function deleteDeck(id: string): Promise<void> {
-  await db.transaction('rw', db.decks, db.cards, db.logs, db.tombstones, db.images, async () => {
+  await db.transaction('rw', [db.decks, db.cards, db.logs, db.tombstones, db.images, db.exams], async () => {
+    await db.exams.where('deckId').equals(id).delete()
     const cards = await db.cards.where('deckId').equals(id).toArray()
     await deleteImages(cards.flatMap((c) => [c.frontImage, c.backImage]))
     const cardIds = await db.cards.where('deckId').equals(id).primaryKeys()

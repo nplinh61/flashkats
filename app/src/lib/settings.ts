@@ -16,6 +16,8 @@ export interface Settings {
   autoSpeak: boolean
   /** Read with the built-in eSpeak voice, which is not muted by the iPhone silent switch. */
   offlineVoice: boolean
+  /** Daily reminder time as "HH:MM". Empty means no reminder. */
+  reminderTime: string
   /** Day key of the last goal celebration, so it shows once per day. */
   goalDay: number | null
 }
@@ -45,7 +47,7 @@ function detectLang(): Lang {
 
 const defaults = (): Settings => ({
   lang: detectLang(), theme: 'cam', mode: 'auto', newPerDay: 20, dailyGoal: 20, mascotName: 'Cami', googleClientId: '', lastSync: null,
-  celebrate: true, autoSpeak: false, offlineVoice: false, goalDay: null,
+  celebrate: true, autoSpeak: false, offlineVoice: false, reminderTime: '', goalDay: null,
 })
 
 function load(): Settings {

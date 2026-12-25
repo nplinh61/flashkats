@@ -6,6 +6,7 @@ import { Home } from './pages/Home'
 import { Practice } from './pages/Practice'
 import { Print } from './pages/Print'
 import { Library } from './pages/Library'
+import { Exam } from './pages/Exam'
 import { Settings } from './pages/Settings'
 import { Stats } from './pages/Stats'
 import { Study } from './pages/Study'
@@ -23,6 +24,7 @@ export function App() {
         </Route>
         <Route path="study" element={<Study />} />
         <Route path="practice" element={<Practice />} />
+        <Route path="exam/:id" element={<Exam />} />
         <Route path="print/:id" element={<Print />} />
         <Route path="editor" element={<Editor />} />
       </Routes>

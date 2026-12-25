@@ -1,6 +1,6 @@
 import type Dexie from 'dexie'
 
-const TABLES = ['folders', 'decks', 'cards', 'logs', 'images'] as const
+const TABLES = ['folders', 'decks', 'cards', 'logs', 'images', 'exams'] as const
 const FORMAT = 'flashkats-backup'
 
 export async function createBackup(db: Dexie): Promise<string> {

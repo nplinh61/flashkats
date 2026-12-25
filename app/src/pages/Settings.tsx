@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Cami } from '../components/Cami'
 import { db } from '../db/db'
 import { LANGS, type Lang } from '../i18n'
+import { buildIcs } from '../lib/reminder'
 import { THEMES, updateSettings, useSettings, type Mode } from '../lib/settings'
 import { useT } from '../lib/useT'
 import { exportBackup, importBackup } from '../db/backup'
@@ -9,6 +10,15 @@ import { syncNow } from '../sync/sync'
 
 const MODES: Mode[] = ['light', 'dark', 'auto']
 const VERSION = '0.1'
+
+function downloadIcs(time: string, title: string): void {
+  const url = URL.createObjectURL(new Blob([buildIcs(time, title, Date.now())], { type: 'text/calendar' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'flashkats-reminder.ics'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 function Stepper({ label, value, onChange, min, max, step }: { label: string; value: number; onChange: (n: number) => void; min: number; max: number; step: number }) {
   return (
@@ -111,6 +121,18 @@ export function Settings() {
           <Toggle label={t.extras.speech.auto} checked={s.autoSpeak} onChange={(v) => updateSettings({ autoSpeak: v })} />
           <Toggle label={t.extras.speech.offline} checked={s.offlineVoice} onChange={(v) => updateSettings({ offlineVoice: v })} />
           {s.offlineVoice && <p className="fn row-hint">{t.extras.speech.offlineHint}</p>}
+          <label className="row" style={{ minHeight: 52 }}>
+            <span className="grow ttl" style={{ fontWeight: 600 }}>{t.more.remind.time}</span>
+            <input type="time" className="select" value={s.reminderTime} onChange={(e) => updateSettings({ reminderTime: e.target.value })} aria-label={t.more.remind.time} />
+          </label>
+          {s.reminderTime && (
+            <>
+              <p className="fn row-hint">{t.more.remind.hint}</p>
+              <button className="row" style={{ border: 0, background: 'none', width: '100%', textAlign: 'left', minHeight: 52 }} onClick={() => downloadIcs(s.reminderTime, t.more.remind.eventTitle)}>
+                <span className="grow ttl" style={{ fontWeight: 600 }}>{t.more.remind.calendar}</span>
+              </button>
+            </>
+          )}
           <Stepper label={t.settings.goal} value={s.dailyGoal} min={5} max={200} step={5} onChange={(n) => updateSettings({ dailyGoal: n })} />
         </div>
       </section>

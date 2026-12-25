@@ -39,8 +39,8 @@
 | 15 | Thống kê nâng cao | M ✅ | không |
 | 16 | Xuất bộ thẻ ra PDF để in | M ✅ | không |
 | 17 | Chia sẻ một bộ thẻ cho bạn bè | M ✅ | #9 (nếu có ảnh) |
-| 18 | Chế độ học: Thi thử | L | #10, #11 |
-| 19 | Nhắc học và thông báo | L | không |
+| 18 | Chế độ học: Thi thử | L ✅ | #10, #11 |
+| 19 | Nhắc học và thông báo | L ✅ | không |
 | 20 | Chuyển sang thuật toán FSRS | L | không |
 | 21 | Mindmap có AI hỗ trợ | XL | #9 (tùy chọn) |
 | 22 | Đối kháng với bạn bè | XL | máy chủ (không khuyến khích) |
