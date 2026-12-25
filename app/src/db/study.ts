@@ -13,6 +13,21 @@ export interface QueueOptions {
   now?: number
 }
 
+/** How many new cards can still be introduced today, across all decks. */
+export function newRoom(cards: Card[], newPerDay: number, now: number): number {
+  const introducedToday = cards.filter((c) => c.introducedAt !== null && c.introducedAt >= startOfDay(now)).length
+  return Math.max(0, newPerDay - introducedToday)
+}
+
+/** Counts shown for a deck, like the Anki deck list: new cards left today and cards due. */
+export function deckCounts(deckCards: Card[], room: number, now: number): { fresh: number; due: number } {
+  const end = endOfDay(now)
+  return {
+    fresh: Math.min(room, deckCards.filter(isNew).length),
+    due: deckCards.filter((c) => !isNew(c) && c.due <= end).length,
+  }
+}
+
 /** Due cards first (oldest first), then new cards up to the daily limit. */
 export async function buildQueue({ deckId, newPerDay, now = Date.now() }: QueueOptions): Promise<Card[]> {
   const cards = deckId ? await db.cards.where('deckId').equals(deckId).toArray() : await db.cards.toArray()

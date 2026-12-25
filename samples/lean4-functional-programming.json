@@ -1,0 +1,395 @@
+{
+  "format": "flashkats-deck",
+  "version": 1,
+  "deck": {
+    "name": "Lean 4 Functional Programming",
+    "glyph": "λ",
+    "tint": "lilac"
+  },
+  "cards": [
+    {
+      "front": "Which keyword defines a function in Lean 4?",
+      "back": "def",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "In a pure function, what does the same input always give?",
+      "back": "The same output",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is a higher-order function?",
+      "back": "A function that takes or returns another function",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "How do you write an anonymous function in Lean 4?",
+      "back": "fun x => x + 1",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the type of the natural numbers in Lean 4?",
+      "back": "Nat",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the type of integers in Lean 4?",
+      "back": "Int",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the type of text in Lean 4?",
+      "back": "String",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the type of true and false?",
+      "back": "Bool",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which command shows the type of an expression?",
+      "back": "#check",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which command evaluates an expression?",
+      "back": "#eval",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does #print do?",
+      "back": "Shows the definition of a name",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the type of the function double (n : Nat) : Nat?",
+      "back": "Nat → Nat",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is currying?",
+      "back": "Turning a function of many arguments into a chain of one-argument functions",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is partial application?",
+      "back": "Giving a function only some of its arguments to get a new function",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "How do you apply a function f to x in Lean 4?",
+      "back": "f x",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does the pipe operator |> do?",
+      "back": "Passes the left value as the last argument to the right function",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does (· + 1) mean?",
+      "back": "A function that adds 1 to its argument",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword defines a new data type with constructors?",
+      "back": "inductive",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword defines a record with named fields?",
+      "back": "structure",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "How do you define a list with 1 2 3?",
+      "back": "[1, 2, 3]",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the empty list called?",
+      "back": "[] or List.nil",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does the :: operator do on lists?",
+      "back": "Adds an element to the front of a list",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does List.map do?",
+      "back": "Applies a function to every element of a list",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does List.filter do?",
+      "back": "Keeps only the elements that satisfy a predicate",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does List.foldl do?",
+      "back": "Combines all elements of a list into one value from the left",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does List.length return for [1, 2, 3]?",
+      "back": "3",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the Option type used for?",
+      "back": "A value that may be missing",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What are the two constructors of Option α?",
+      "back": "none and some",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is the Except type used for?",
+      "back": "A result that can be a value or an error",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword checks a value against several patterns?",
+      "back": "match",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is pattern matching?",
+      "back": "Taking a value apart by its shape using match or function patterns",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is structural recursion?",
+      "back": "A function that calls itself on smaller parts of its input",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Why must Lean 4 functions terminate?",
+      "back": "Because a loop forever would make proofs unsound",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword marks a definition that needs a termination proof?",
+      "back": "termination_by",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does the Unit type have?",
+      "back": "Exactly one value written ()",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is a type class?",
+      "back": "A way to describe shared behavior that many types can implement",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword defines a type class?",
+      "back": "class",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword gives a type class implementation?",
+      "back": "instance",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does the Functor class provide?",
+      "back": "map for applying a function inside a container",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What is a monad?",
+      "back": "A type with pure and bind for chaining computations with effects",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does do notation do?",
+      "back": "Writes chains of monadic steps like simple step by step code",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "What does the Curry-Howard idea say?",
+      "back": "Programs are proofs and types are propositions",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword states a fact to be proved?",
+      "back": "theorem",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "Which keyword starts a tactic proof?",
+      "back": "by",
+      "kind": "basic",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "In Lean 4, {{def}} defines a function and {{theorem}} states a fact to prove.",
+      "back": "",
+      "kind": "cloze",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "The type of natural numbers is {{Nat}} and the type of text is {{String}}.",
+      "back": "",
+      "kind": "cloze",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "{{List.map}} applies a function to every element of a list.",
+      "back": "",
+      "kind": "cloze",
+      "tags": [
+        "lean4"
+      ]
+    },
+    {
+      "front": "An Option value is either {{none}} or {{some}} a value.",
+      "back": "",
+      "kind": "cloze",
+      "tags": [
+        "lean4"
+      ]
+    }
+  ]
+}

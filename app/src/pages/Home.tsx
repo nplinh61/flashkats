@@ -3,7 +3,7 @@ import { Cami } from '../components/Cami'
 import { Icon } from '../components/Icon'
 import { PomodoroCard } from '../components/Pomodoro'
 import { useOverview } from '../db/queries'
-import { isNew } from '../db/study'
+import { isNew, newRoom } from '../db/study'
 import { masteryOf, reviewsPerDay, streakOf } from '../db/stats'
 import { CHALLENGE_MAX_MISSES, CHALLENGE_SIZE, canChallenge, doneToday as challengeDone, loadChallenge } from '../lib/challenge'
 import { greeting, longDate } from '../lib/format'
@@ -25,8 +25,7 @@ export function Home() {
   const now = Date.now()
   const end = endOfDay(now)
   const dueOf = (deckId: string) => data.cards.filter((c) => c.deckId === deckId && !isNew(c) && c.due <= end).length
-  const introducedToday = data.cards.filter((c) => c.introducedAt !== null && c.introducedAt >= startOfDay(now)).length
-  const newLeft = Math.max(0, newPerDay - introducedToday)
+  const newLeft = newRoom(data.cards, newPerDay, now)
   const newAvailable = Math.min(newLeft, data.cards.filter(isNew).length)
   const dueTotal = data.cards.filter((c) => !isNew(c) && c.due <= end).length + newAvailable
   const doneToday = data.logs.filter((l) => l.at >= startOfDay(now)).length

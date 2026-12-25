@@ -301,3 +301,32 @@ Hai người cùng làm một bộ câu hỏi và so điểm theo thời gian th
 7. **Ghép cặp (#13)**, **Thống kê nâng cao (#15)**, **Xuất PDF (#16)**, **Chia sẻ bộ thẻ (#17)**, **Thi thử (#18)**.
 8. **Sync ảnh**, **nhắc học (#19)**, **FSRS (#20)**, **mindmap (#21)** theo nhu cầu thật sự.
 9. **Đối kháng (#22)** để cuối cùng, và chỉ khi có nhu cầu thật.
+
+---
+
+## Việc cần thêm sau này
+
+Các ý đã nảy ra trong lúc dùng thử, chưa làm.
+
+### Giống Anki hơn
+
+- **Bước học (learning steps):** thẻ mới đi qua các lần ôn ngắn trong ngày (ví dụ 1 phút, 10 phút) rồi mới vào lịch ngày. Khi đó mới có số "đang học" màu đỏ như Anki, bên cạnh số mới (xanh dương) và số đến hạn (xanh lá). Hiện app chỉ có hai số.
+- **Giới hạn thẻ mới theo từng bộ:** hiện "Thẻ mới mỗi ngày" dùng chung cho mọi bộ. Anki cho đặt riêng từng bộ.
+- **FSRS (#20):** làm sau khi có đủ dữ liệu học thật. Cho chọn trong Cài đặt, mặc định vẫn là SM-2.
+
+### Đồng bộ
+
+- **Chưa đồng bộ qua Drive:** ảnh trong thẻ, điểm thi thử, số lần thắng thử thách, và ngày giờ nhắc học. Cần quyết định cách lưu ảnh lớn lên Drive.
+- **Google Client ID:** bạn cần tạo trên Google Cloud Console để bật đồng bộ (thêm `https://nplinh61.github.io` và `http://localhost:5173`).
+
+### Đọc thẻ
+
+- Nhận diện ngôn ngữ chỉ đoán theo chữ và từ phổ biến. Từ đơn không dấu (ví dụ "Haus") được đọc bằng tiếng Anh. Cần cách tốt hơn, ví dụ dùng ngôn ngữ của các thẻ khác trong bộ làm gợi ý.
+- Giọng dự phòng eSpeak nghe máy móc. Có thể thử thêm giọng khác nếu tìm được nguồn miễn phí và chạy offline.
+
+### Khác
+
+- **Thi thử:** cho sửa lại câu đã trả lời (nút quay lại câu trước), và cho chọn thi theo thẻ khó.
+- **Nhắc học:** thông báo đẩy thật cần máy chủ, nên hiện chỉ có banner trong app và file lịch `.ics`.
+- **XL:** mindmap có AI hỗ trợ (#21), đối kháng bạn bè (#22).
+- **Tài liệu:** REQUIREMENTS.md vẫn còn nhắc Cloudflare Pages và mục đồng bộ cũ, cần cập nhật theo GitHub Pages và Drive.

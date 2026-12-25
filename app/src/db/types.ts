@@ -20,7 +20,7 @@ export interface Deck {
   pinned: boolean
   /** Exam date as milliseconds since epoch */
   examDate: number | null
-  /** Language used to read the front or back aloud. Missing or null means off. */
+  /** Language used to read the front or back aloud. Missing or null means the app detects it for each card. */
   speakFront?: Lang | null
   speakBack?: Lang | null
   createdAt: number

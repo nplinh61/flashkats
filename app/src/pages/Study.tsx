@@ -16,6 +16,7 @@ import { SKIN_BG, SKIN_SIZE } from '../lib/skins'
 import { getSettings, updateSettings, useSettings } from '../lib/settings'
 import { isLeech } from '../lib/leech'
 import { milestoneOf, resultPose } from '../lib/mood'
+import { resolveLang } from '../lib/langdetect'
 import { hasVoice, speak, stopSpeaking } from '../lib/speech'
 import { dayKey, startOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
@@ -80,13 +81,12 @@ export function Study() {
   const card = queue?.[index]
   const deckData = useDeck(card?.deckId)
   const deck = deckData?.name ?? ''
-  const speakLang = card ? ((flipped ? deckData?.speakBack : deckData?.speakFront) ?? null) : null
+  const spoken = !card ? '' : card.kind === 'cloze' ? (flipped ? clozeFilled(card.front) : clozeMasked(card.front)) : flipped ? card.back : card.front
+  const speakLang = card ? resolveLang(spoken, flipped ? deckData?.speakBack : deckData?.speakFront) : null
   const canSpeak = speakLang !== null && hasVoice(speakLang)
   const readCard = useCallback(() => {
-    if (!card || !speakLang) return
-    if (card.kind === 'cloze') speak(flipped ? clozeFilled(card.front) : clozeMasked(card.front), speakLang)
-    else speak(flipped ? card.back : card.front, speakLang)
-  }, [card, flipped, speakLang])
+    if (speakLang) speak(spoken, speakLang)
+  }, [spoken, speakLang])
 
   useEffect(() => {
     if (settings.autoSpeak && canSpeak) readCard()

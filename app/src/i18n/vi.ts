@@ -25,7 +25,7 @@ export const vi = {
   },
   library: {
     title: 'Thư viện', searchPlaceholder: 'Tìm bộ thẻ', newDeck: 'Bộ thẻ mới', pinned: 'Đã ghim', folders: 'Học kỳ',
-    cardsMastery: '{n} thẻ · thuộc {m}%', due: '{n} đến hạn', allDone: 'Đã ôn xong', empty: 'Chưa có bộ thẻ nào.',
+    cardsMastery: '{n} thẻ · thuộc {m}%', due: '{n} đến hạn', fresh: '{n} thẻ mới', allDone: 'Đã ôn xong', empty: 'Chưa có bộ thẻ nào.',
     deckName: 'Tên bộ thẻ', folder: 'Học kỳ hoặc thư mục', noFolder: 'Không có', newFolder: 'Thư mục mới',
     examDate: 'Ngày thi', color: 'Màu',
   },
@@ -66,7 +66,7 @@ export const vi = {
     reward: { title: 'Đạt mục tiêu hôm nay!', body: 'Bạn đã ôn đủ {n} thẻ. Cami tự hào về bạn.', milestone: 'Chuỗi {n} ngày liên tiếp! Tuyệt vời.' },
     rough: 'Hôm nay hơi khó, không sao đâu. Ôn lại các thẻ khó nhé.',
     leech: { badge: 'Hay quên', filter: 'Hay quên ({n})', all: 'Tất cả', hint: 'Thẻ này đã bị quên nhiều lần. Thử viết ngắn hơn, tách thành 2 thẻ hoặc thêm ví dụ.' },
-    speech: { read: 'Đọc to', front: 'Đọc mặt trước', back: 'Đọc mặt sau', off: 'Tắt', auto: 'Tự đọc khi lật thẻ', offline: 'Giọng dự phòng (đọc được khi iPhone im lặng)', offlineHint: 'Giọng máy hơi cứng nhưng không bị công tắc im lặng chặn. Lần đầu dùng sẽ tải khoảng 18 MB, sau đó dùng được offline.' },
+    speech: { read: 'Đọc to', front: 'Đọc mặt trước', back: 'Đọc mặt sau', detect: 'Tự nhận diện', auto: 'Tự đọc khi lật thẻ', offline: 'Giọng dự phòng (đọc được khi iPhone im lặng)', offlineHint: 'Giọng máy hơi cứng nhưng không bị công tắc im lặng chặn. Lần đầu dùng sẽ tải khoảng 18 MB, sau đó dùng được offline.' },
     pomo: { title: 'Pomodoro', focus: 'Tập trung', break: 'Nghỉ ngơi', start: 'Bắt đầu', pause: 'Tạm dừng', reset: 'Đặt lại', focusDone: 'Hết giờ tập trung! Nghỉ 5 phút nhé.', breakDone: 'Nghỉ xong rồi, học tiếp nào!', close: 'Đóng' },
     mood: {
       late: 'Khuya rồi, ngủ sớm để nhớ lâu hơn nhé.', away: 'Lâu quá không gặp! Mình ôn vài thẻ nhẹ nhàng thôi.',

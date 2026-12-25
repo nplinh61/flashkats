@@ -27,7 +27,7 @@ export const en: Dict = {
   },
   library: {
     title: 'Library', searchPlaceholder: 'Search decks', newDeck: 'New deck', pinned: 'Pinned', folders: 'Semesters',
-    cardsMastery: '{n} cards · {m}% learned', due: '{n} due', allDone: 'All reviewed', empty: 'No decks yet.',
+    cardsMastery: '{n} cards · {m}% learned', due: '{n} due', fresh: '{n} new', allDone: 'All reviewed', empty: 'No decks yet.',
     deckName: 'Deck name', folder: 'Semester or folder', noFolder: 'None', newFolder: 'New folder',
     examDate: 'Exam date', color: 'Color',
   },
@@ -68,7 +68,7 @@ export const en: Dict = {
     reward: { title: 'Daily goal reached!', body: 'You reviewed {n} cards. Cami is proud of you.', milestone: '{n} days in a row! Wonderful.' },
     rough: 'Today was a bit hard, and that is okay. Review the tricky cards again.',
     leech: { badge: 'Often forgotten', filter: 'Often forgotten ({n})', all: 'All', hint: 'You forgot this card many times. Try a shorter wording, split it in two, or add an example.' },
-    speech: { read: 'Read aloud', front: 'Read front', back: 'Read back', off: 'Off', auto: 'Read when the card flips', offline: 'Backup voice (works with the iPhone silent switch)', offlineHint: 'A more robotic voice, but the silent switch does not mute it. The first use downloads about 18 MB, then it works offline.' },
+    speech: { read: 'Read aloud', front: 'Read front', back: 'Read back', detect: 'Auto detect', auto: 'Read when the card flips', offline: 'Backup voice (works with the iPhone silent switch)', offlineHint: 'A more robotic voice, but the silent switch does not mute it. The first use downloads about 18 MB, then it works offline.' },
     pomo: { title: 'Pomodoro', focus: 'Focus', break: 'Break', start: 'Start', pause: 'Pause', reset: 'Reset', focusDone: 'Focus time is over! Take a 5 minute break.', breakDone: 'Break is over, let us study!', close: 'Close' },
     mood: {
       late: 'It is late. Sleep well to remember more.', away: 'Long time no see! Just a few easy cards today.',

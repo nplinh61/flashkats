@@ -1,0 +1,44 @@
+Which keyword defines a function in Lean 4?,def
+"In a pure function, what does the same input always give?",The same output
+What is a higher-order function?,A function that takes or returns another function
+How do you write an anonymous function in Lean 4?,fun x => x + 1
+"What is the type of the natural numbers in Lean 4?",Nat
+What is the type of integers in Lean 4?,Int
+What is the type of text in Lean 4?,String
+What is the type of true and false?,Bool
+Which command shows the type of an expression?,#check
+Which command evaluates an expression?,#eval
+What does #print do?,Shows the definition of a name
+"What is the type of the function double (n : Nat) : Nat?",Nat → Nat
+What is currying?,Turning a function of many arguments into a chain of one-argument functions
+What is partial application?,Giving a function only some of its arguments to get a new function
+How do you apply a function f to x in Lean 4?,f x
+What does the pipe operator |> do?,Passes the left value as the last argument to the right function
+"What does (· + 1) mean?",A function that adds 1 to its argument
+Which keyword defines a new data type with constructors?,inductive
+Which keyword defines a record with named fields?,structure
+How do you define a list with 1 2 3?,"[1, 2, 3]"
+What is the empty list called?,[] or List.nil
+What does the :: operator do on lists?,Adds an element to the front of a list
+What does List.map do?,Applies a function to every element of a list
+What does List.filter do?,Keeps only the elements that satisfy a predicate
+What does List.foldl do?,Combines all elements of a list into one value from the left
+"What does List.length return for [1, 2, 3]?",3
+What is the Option type used for?,A value that may be missing
+What are the two constructors of Option α?,none and some
+What is the Except type used for?,A result that can be a value or an error
+Which keyword checks a value against several patterns?,match
+What is pattern matching?,Taking a value apart by its shape using match or function patterns
+What is structural recursion?,A function that calls itself on smaller parts of its input
+Why must Lean 4 functions terminate?,Because a loop forever would make proofs unsound
+Which keyword marks a definition that needs a termination proof?,termination_by
+What does the Unit type have?,Exactly one value written ()
+What is a type class?,A way to describe shared behavior that many types can implement
+Which keyword defines a type class?,class
+Which keyword gives a type class implementation?,instance
+What does the Functor class provide?,map for applying a function inside a container
+What is a monad?,A type with pure and bind for chaining computations with effects
+What does do notation do?,Writes chains of monadic steps like simple step by step code
+What does the Curry-Howard idea say?,Programs are proofs and types are propositions
+Which keyword states a fact to be proved?,theorem
+Which keyword starts a tactic proof?,by

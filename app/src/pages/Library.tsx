@@ -4,23 +4,30 @@ import { Icon } from '../components/Icon'
 import { DeckSheet } from '../components/DeckSheet'
 import { useOverview, type Overview } from '../db/queries'
 import { importDeck } from '../db/share'
-import { isNew } from '../db/study'
+import { deckCounts, newRoom } from '../db/study'
 import { masteryOf } from '../db/stats'
 import type { Deck } from '../db/types'
-import { endOfDay } from '../lib/time'
+import { useSettings } from '../lib/settings'
 import { useT } from '../lib/useT'
 
 function DeckTile({ deck, data }: { deck: Deck; data: Overview }) {
   const { t, f } = useT()
+  const { newPerDay } = useSettings()
   const cards = data.cards.filter((c) => c.deckId === deck.id)
-  const end = endOfDay(Date.now())
-  const due = cards.filter((c) => !isNew(c) && c.due <= end).length
+  const now = Date.now()
+  const { fresh, due } = deckCounts(cards, newRoom(data.cards, newPerDay, now), now)
+  const counts = [
+    fresh > 0 && { kind: 'new', text: f(t.library.fresh, { n: fresh }) },
+    due > 0 && { kind: 'due', text: f(t.library.due, { n: due }) },
+  ].filter((c): c is { kind: string; text: string } => c !== false)
   const mastery = masteryOf(cards)
   return (
     <Link to={`/deck/${deck.id}`} className="card deck">
       <div className={`cover ${deck.tint}`}>
         {deck.glyph}
-        <span className="st">{due > 0 ? f(t.library.due, { n: due }) : t.library.allDone}</span>
+        <span className="st">{counts.length > 0
+            ? counts.map((c, i) => <span key={c.kind} className={`cnt cnt-${c.kind}`}>{i > 0 && <i className="sep"> · </i>}{c.text}</span>)
+            : t.library.allDone}</span>
         {deck.pinned && <Icon name="pin" small />}
       </div>
       <div className="info">

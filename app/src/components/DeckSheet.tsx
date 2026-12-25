@@ -66,7 +66,7 @@ export function DeckSheet({ data, deck, onClose }: Props) {
         {([['front', speakFront, setSpeakFront], ['back', speakBack, setSpeakBack]] as const).map(([side, value, set]) => (
           <label className="field" key={side}>
             <select value={value} onChange={(e) => set(e.target.value as Lang | '')} aria-label={t.extras.speech[side]}>
-              <option value="">{t.extras.speech[side]}: {t.extras.speech.off}</option>
+              <option value="">{t.extras.speech[side]}: {t.extras.speech.detect}</option>
               {LANGS.map((l) => <option key={l.id} value={l.id}>{t.extras.speech[side]}: {l.label}</option>)}
             </select>
           </label>
