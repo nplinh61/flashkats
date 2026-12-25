@@ -109,6 +109,8 @@ export function Settings() {
           <Stepper label={t.settings.newPerDay} value={s.newPerDay} min={0} max={100} step={5} onChange={(n) => updateSettings({ newPerDay: n })} />
           <Toggle label={t.extras.settings.celebrate} checked={s.celebrate} onChange={(v) => updateSettings({ celebrate: v })} />
           <Toggle label={t.extras.speech.auto} checked={s.autoSpeak} onChange={(v) => updateSettings({ autoSpeak: v })} />
+          <Toggle label={t.extras.speech.offline} checked={s.offlineVoice} onChange={(v) => updateSettings({ offlineVoice: v })} />
+          {s.offlineVoice && <p className="fn">{t.extras.speech.offlineHint}</p>}
           <Stepper label={t.settings.goal} value={s.dailyGoal} min={5} max={200} step={5} onChange={(n) => updateSettings({ dailyGoal: n })} />
         </div>
       </section>

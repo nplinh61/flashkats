@@ -16,7 +16,7 @@ import { SKIN_BG, SKIN_SIZE } from '../lib/skins'
 import { getSettings, updateSettings, useSettings } from '../lib/settings'
 import { isLeech } from '../lib/leech'
 import { milestoneOf, resultPose } from '../lib/mood'
-import { hasVoice, speak, speechSupported, stopSpeaking } from '../lib/speech'
+import { hasVoice, speak, stopSpeaking } from '../lib/speech'
 import { dayKey, startOfDay } from '../lib/time'
 import { useT } from '../lib/useT'
 
@@ -81,7 +81,7 @@ export function Study() {
   const deckData = useDeck(card?.deckId)
   const deck = deckData?.name ?? ''
   const speakLang = card ? ((flipped ? deckData?.speakBack : deckData?.speakFront) ?? null) : null
-  const canSpeak = speakLang !== null && speechSupported() && hasVoice(speakLang)
+  const canSpeak = speakLang !== null && hasVoice(speakLang)
   const readCard = useCallback(() => {
     if (!card || !speakLang) return
     if (card.kind === 'cloze') speak(flipped ? clozeFilled(card.front) : clozeMasked(card.front), speakLang)

@@ -14,6 +14,8 @@ export interface Settings {
   lastSync: number | null
   celebrate: boolean
   autoSpeak: boolean
+  /** Read with the built-in eSpeak voice, which is not muted by the iPhone silent switch. */
+  offlineVoice: boolean
   /** Day key of the last goal celebration, so it shows once per day. */
   goalDay: number | null
 }
@@ -43,7 +45,7 @@ function detectLang(): Lang {
 
 const defaults = (): Settings => ({
   lang: detectLang(), theme: 'cam', mode: 'auto', newPerDay: 20, dailyGoal: 20, mascotName: 'Cami', googleClientId: '', lastSync: null,
-  celebrate: true, autoSpeak: false, goalDay: null,
+  celebrate: true, autoSpeak: false, offlineVoice: false, goalDay: null,
 })
 
 function load(): Settings {

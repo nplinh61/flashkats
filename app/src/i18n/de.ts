@@ -68,7 +68,7 @@ export const de: Dict = {
     reward: { title: 'Tagesziel erreicht!', body: 'Du hast {n} Karten wiederholt. Cami ist stolz auf dich.', milestone: '{n} Tage in Folge! Wunderbar.' },
     rough: 'Heute war es etwas schwer, das ist okay. Wiederhole die schwierigen Karten noch einmal.',
     leech: { badge: 'Oft vergessen', filter: 'Oft vergessen ({n})', all: 'Alle', hint: 'Diese Karte hast du oft vergessen. Formuliere sie kürzer, teile sie in zwei oder füge ein Beispiel hinzu.' },
-    speech: { read: 'Vorlesen', front: 'Vorderseite vorlesen', back: 'Rückseite vorlesen', off: 'Aus', auto: 'Beim Umdrehen vorlesen' },
+    speech: { read: 'Vorlesen', front: 'Vorderseite vorlesen', back: 'Rückseite vorlesen', off: 'Aus', auto: 'Beim Umdrehen vorlesen', offline: 'Ersatzstimme (auch bei Stummschalter am iPhone)', offlineHint: 'Klingt roboterhafter, wird aber vom Stummschalter nicht blockiert. Beim ersten Mal werden etwa 18 MB geladen, danach geht es offline.' },
     pomo: { title: 'Pomodoro', focus: 'Fokus', break: 'Pause', start: 'Start', pause: 'Pause', reset: 'Zurücksetzen', focusDone: 'Fokuszeit vorbei! Mach 5 Minuten Pause.', breakDone: 'Pause vorbei, weiter lernen!', close: 'Schließen' },
     mood: {
       late: 'Es ist spät. Schlaf gut, dann merkst du dir mehr.', away: 'Lange nicht gesehen! Heute nur ein paar leichte Karten.',

@@ -9,7 +9,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['mascot/*.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,webmanifest}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2,webmanifest}'],
+        // The eSpeak engine is big, so it is kept after the first use instead of loading with the app.
+        runtimeCaching: [{ urlPattern: /espeak-ng.*\.wasm$/, handler: 'CacheFirst', options: { cacheName: 'espeak', expiration: { maxEntries: 2 } } }],
+      },
       manifest: {
         name: 'Flashkats',
         short_name: 'Flashkats',

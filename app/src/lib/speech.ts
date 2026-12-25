@@ -1,4 +1,6 @@
 import type { Lang } from '../i18n'
+import { synthesize } from './espeak'
+import { getSettings } from './settings'
 
 const LOCALE: Record<Lang, string> = { vi: 'vi-VN', en: 'en-US', de: 'de-DE' }
 
@@ -6,53 +8,54 @@ export const speechSupported = (): boolean => typeof window !== 'undefined' && '
 
 /** True when the device has a voice for the language. Unknown (voices not loaded yet) counts as true. */
 export function hasVoice(lang: Lang): boolean {
+  if (getSettings().offlineVoice) return true
   if (!speechSupported()) return false
   const voices = window.speechSynthesis.getVoices()
   return voices.length === 0 || voices.some((v) => v.lang.toLowerCase().startsWith(lang))
 }
 
-let keeper: HTMLAudioElement | null = null
-
-/** One second of silence as a WAV file, built in code so no asset is needed. */
-function silentWav(): string {
-  const rate = 8000
-  const bytes = new Uint8Array(44 + rate)
-  const view = new DataView(bytes.buffer)
-  const text = (at: number, s: string) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)))
-  text(0, 'RIFF'); view.setUint32(4, 36 + rate, true); text(8, 'WAVEfmt ')
-  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true)
-  view.setUint32(24, rate, true); view.setUint32(28, rate, true); view.setUint16(32, 1, true); view.setUint16(34, 8, true)
-  text(36, 'data'); view.setUint32(40, rate, true)
-  bytes.fill(128, 44)
-  return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }))
-}
-
 /**
- * iPhone mutes speech on the speaker when the silent switch is on. Playing a silent
- * sound makes Safari treat the page as media playback, which the switch does not mute.
+ * One audio element for the whole app. A sound played from a tap is allowed by iPhone,
+ * and the same element can then play the sound that eSpeak makes a moment later.
+ * Sounds from an audio element are not muted by the silent switch, unlike the system voice.
  */
-function keepAudioAlive(): void {
-  if (!keeper) {
-    keeper = new Audio(silentWav())
-    keeper.loop = true
+let player: HTMLAudioElement | null = null
+let ticket = 0
+
+const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA=='
+
+async function speakWithEspeak(text: string, lang: Lang): Promise<void> {
+  const mine = ++ticket
+  player ??= new Audio()
+  player.src = SILENCE
+  void player.play().catch(() => undefined)
+  try {
+    const blob = await synthesize(text, lang)
+    if (mine !== ticket) return
+    player.src = URL.createObjectURL(blob)
+    await player.play()
+  } catch {
+    // Playback can fail when the browser blocks it. Staying quiet is better than an error.
   }
-  void keeper.play().catch(() => undefined)
 }
 
-const releaseAudio = (): void => keeper?.pause()
-
-export function speak(text: string, lang: Lang): void {
-  if (!speechSupported() || !text.trim()) return
+function speakWithSystem(text: string, lang: Lang): void {
+  if (!speechSupported()) return
   window.speechSynthesis.cancel()
   const utterance = new SpeechSynthesisUtterance(text)
   utterance.lang = LOCALE[lang]
-  utterance.onend = releaseAudio
-  utterance.onerror = releaseAudio
-  keepAudioAlive()
   window.speechSynthesis.speak(utterance)
 }
 
-export const stopSpeaking = (): void => {
+export function speak(text: string, lang: Lang): void {
+  if (!text.trim()) return
+  stopSpeaking()
+  if (getSettings().offlineVoice) void speakWithEspeak(text, lang)
+  else speakWithSystem(text, lang)
+}
+
+export function stopSpeaking(): void {
+  ticket++
+  player?.pause()
   if (speechSupported()) window.speechSynthesis.cancel()
-  releaseAudio()
 }
