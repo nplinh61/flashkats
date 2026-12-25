@@ -173,3 +173,9 @@ mark.blank{background:var(--primary-soft);color:var(--primary-ink);border-radius
   .print-page{max-width:none;padding:0}
   .cimg{max-height:120px}
 }
+
+/* iOS zooms the page when a field under 16px gets focus, and never zooms back. */
+@media (pointer:coarse){
+  input,select{font-size:16px!important}
+  textarea{font-family:inherit}
+}
